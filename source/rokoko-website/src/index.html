@@ -181,5 +181,18 @@ function calc(){const A=+ci[0].value,Y=+ci[1].value,R=+ci[2].value,i=R/1200,n=Y*
  ci.forEach(e=>e.style.setProperty('--p',((e.value-e.min)/(e.max-e.min)*100)+'%'))}
 ci.forEach(e=>e.addEventListener('input',calc));calc();
 </script>
+<script>
+/* Calm scrolling to page sections: slow ease-in-out, offset for the sticky header, soft fade on arrival */
+(()=>{const still=matchMedia('(prefers-reduced-motion: reduce)').matches,top=document.querySelector('.top');
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function go(el){const y=el.getBoundingClientRect().top+scrollY-(top?top.offsetHeight:0)-8;
+ if(still){scrollTo(0,y);return}
+ const y0=scrollY,d=y-y0,ms=Math.min(1100,Math.max(550,Math.abs(d)*.45));let t0;
+ const step=ts=>{t0??=ts;const k=Math.min(1,(ts-t0)/ms);scrollTo(0,y0+d*ease(k));if(k<1)requestAnimationFrame(step);else{el.classList.remove('arrive');void el.offsetWidth;el.classList.add('arrive')}};
+ requestAnimationFrame(step)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const el=id&&document.getElementById(id);if(!el)return;
+ e.preventDefault();history.pushState(null,'','#'+id);go(el)});
+})();
+</script>
 </body>
 </html>
