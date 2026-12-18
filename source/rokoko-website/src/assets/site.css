@@ -155,3 +155,4 @@ footer .fine{border-top:1px solid #ffffff1f;margin-top:26px;padding-top:18px;col
 @media(max-width:800px){.hero .btns{display:grid;grid-template-columns:1fr;gap:12px;width:100%}.hero .btns .btn{width:100%;justify-content:center;margin:0}.top nav{background:#0F1A2F}}
 .hero .founder figcaption .reg{display:block;margin-top:6px;color:#F1E3B5;font-weight:600}.hero .founder figcaption .arn{display:block;margin-top:2px;color:#D4BE7E;font-weight:600;letter-spacing:.02em;white-space:nowrap}
 @keyframes arrive{from{opacity:.35;transform:translateY(14px)}to{opacity:1;transform:none}}.arrive{animation:arrive .7s ease-out}@media(prefers-reduced-motion:reduce){.arrive{animation:none}}
+.contact.cbox .card.call a.ph{display:block;color:#fff;text-decoration:none;margin-top:6px}.contact.cbox .card.call a.ph span{display:block;color:#C9B47A;font-size:12.5px;font-weight:600}.contact.cbox .card.call a.ph:hover{color:#F1E3B5}

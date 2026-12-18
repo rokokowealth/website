@@ -75,6 +75,8 @@ T=[
 ('<dt>City</dt><dd>Pune, Maharashtra</dd>','<dt>शहर</dt><dd>पुणे, महाराष्ट्र</dd>'),
 ('Verify our registration by searching ARN-341642 on the <a href="https://www.amfiindia.com/" rel="noopener" target="_blank">AMFI website</a>.','आमची नोंदणी <a href="https://www.amfiindia.com/" rel="noopener" target="_blank">AMFI च्या वेबसाईटवर</a> ARN-341642 शोधून तुम्ही स्वतः तपासू शकता.'),
 ('<span class="k">Contact</span><h2>Let\'s talk about your goals</h2><p>Call, WhatsApp or email us to set up a conversation.</p>','<span class="k">संपर्क</span><h2>चला, तुमच्या ध्येयांबद्दल बोलूया</h2><p>भेटीसाठी किंवा माहितीसाठी फोन, WhatsApp किंवा ईमेल करा.</p>'),
+('<span>Indraneel Sadalge</span>+91','<span>इंद्रनील सदलगे</span>+91'),
+('<span>Pankaj Sadalge</span>+91','<span>पंकज सदलगे</span>+91'),
 ('<div class="l">Call</div>','<div class="l">फोन</div>'),
 ('<div class="v">Send a message</div>','<div class="v">मेसेज करा</div>'),
 ('<div class="l">Email</div>','<div class="l">ईमेल</div>'),
