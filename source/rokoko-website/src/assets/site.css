@@ -157,3 +157,4 @@ footer .fine{border-top:1px solid #ffffff1f;margin-top:26px;padding-top:18px;col
 @keyframes arrive{from{opacity:.35;transform:translateY(14px)}to{opacity:1;transform:none}}.arrive{animation:arrive .7s ease-out}@media(prefers-reduced-motion:reduce){.arrive{animation:none}}
 .contact.cbox .card.call a.ph{display:block;color:#fff;text-decoration:none;margin-top:6px}.contact.cbox .card.call a.ph span{display:block;color:#C9B47A;font-size:12.5px;font-weight:600}.contact.cbox .card.call a.ph:hover{color:#F1E3B5}
 .hero h1{font-size:clamp(30px,4.2vw,46px)}.hero p.lead+p.lead{margin-top:-.2em}
+.grid.g4{grid-template-columns:repeat(4,1fr)}@media(max-width:1100px){.grid.g4{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.grid.g4{grid-template-columns:1fr}}
