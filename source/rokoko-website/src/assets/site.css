@@ -151,3 +151,5 @@ footer .fine{border-top:1px solid #ffffff1f;margin-top:26px;padding-top:18px;col
 .wa svg{width:30px;height:30px;color:#fff}
 @media print{.top,.wa{display:none}}
 .hero .badge{white-space:nowrap}.hero .badge b{white-space:normal}
+.top{background:#0F1A2F;border-bottom:1px solid #A08B4F66}
+@media(max-width:800px){.hero .btns{display:grid;grid-template-columns:1fr;gap:12px;width:100%}.hero .btns .btn{width:100%;justify-content:center;margin:0}.top nav{background:#0F1A2F}}
