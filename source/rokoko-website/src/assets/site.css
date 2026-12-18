@@ -163,3 +163,11 @@ footer .fine{border-top:1px solid #ffffff1f;margin-top:26px;padding-top:18px;col
 @media(max-width:800px){.hero h1{font-size:31px}.hero p.lead{font-size:17px}html[lang=mr] .hero p.lead{font-size:18px}.hero .btns{margin-top:20px}}
 .tool .tag{color:#D4BE7E;font-weight:600;letter-spacing:.02em;margin-top:-.3em}.tool li.kf{background:none;border:0;padding:0 2px;color:#C2AB6B;font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:12.5px}
 html[lang=mr] .k,html[lang=mr] .eyebrow,html[lang=mr] .tool li.kf,html[lang=mr] .contact.cbox .l{letter-spacing:0;font-size:14px}
+.tool li{gap:14px;padding:16px 18px;align-items:center;transition:border-color .2s,background .2s}
+.tool li:hover{border-color:#A08B4F88;background:#ffffff14}
+.tool li svg{width:40px;height:40px;padding:9px;border-radius:50%;background:#A08B4F;color:#fff;margin:0;box-shadow:0 0 0 4px #A08B4F33}
+.tool li span{font-size:14.5px;line-height:1.55;color:#cfd5e1}.tool li b{font-size:16px;margin-bottom:3px}
+.tool .tag{display:inline-block;border:1px solid #A08B4F99;border-radius:999px;padding:6px 14px;font-size:14px;margin:0 0 6px}
+.tool .small{border-top:1px solid #ffffff1f;padding-top:14px}
+@media(max-width:860px){.tool{padding:26px 20px;gap:26px}.tool li{padding:14px}.tool li svg{width:36px;height:36px;padding:8px}.tool .tag{font-size:12.5px}}
+.tool li{align-items:flex-start}.tool .tag{margin-bottom:14px}
