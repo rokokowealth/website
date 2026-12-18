@@ -61,9 +61,11 @@ section.alt{background:var(--soft)}
 .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
-.card .ic{width:46px;height:46px;border-radius:12px;background:var(--soft);display:grid;place-items:center;margin-bottom:14px;color:var(--gold-d)}
-section.alt .card .ic{background:var(--cream)}
-.card .ic svg{width:24px;height:24px}
+.card .ic{width:64px;height:64px;border-radius:50%;background:var(--navy);display:grid;place-items:center;margin-bottom:16px;color:#D4BE7E;box-shadow:0 0 0 4px #A08B4F33}
+.card .ic svg{width:32px;height:32px}
+.card .ic .rs{font-size:32px;font-weight:600;line-height:1}
+.grid.g3 .card{border-top:3px solid var(--gold);transition:transform .15s,box-shadow .15s}
+.grid.g3 .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #16254114}
 .card p{color:var(--mute);margin:0;font-size:16px}
 /* tool feature */
 .tool{background:var(--navy);color:var(--cream);border-radius:22px;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
@@ -103,6 +105,33 @@ section.alt .card .ic{background:var(--cream)}
 .contact a.card:hover{border-color:var(--gold);transform:translateY(-2px)}
 .contact .v{font-weight:600;font-size:17px;word-break:break-word}
 .contact .l{font-size:13px;color:var(--mute)}
+/* contact boxes */
+.contact.cbox a.card,.contact.cbox div.card{background:var(--navy);border:1px solid var(--navy);color:#FAF7F0}
+.contact.cbox .card .ic{background:#A08B4F;color:#fff;box-shadow:0 0 0 4px #A08B4F44}
+.contact.cbox .l{color:#C9B47A;text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:600}
+.contact.cbox .v{color:#fff}
+.contact.cbox a.card:hover{border-color:#D4BE7E;box-shadow:0 10px 24px #16254133}
+/* SIP calculator */
+.calc-band{background:#fff;border-block:1px solid var(--line)}
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px}
+.calc .inputs{display:grid;gap:26px}
+.calc label{display:grid;grid-template-columns:1fr auto;gap:12px 10px;align-items:center;font-weight:500}
+.calc output{font-weight:700;font-size:20px;color:var(--navy);background:var(--soft);padding:2px 12px;border-radius:8px}
+.calc input[type=range]{grid-column:1/-1;-webkit-appearance:none;appearance:none;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--gold) var(--p,50%),#e6e0d2 var(--p,50%));outline:none}
+.calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--navy);border:4px solid #D4BE7E;cursor:pointer}
+.calc input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--navy);border:4px solid #D4BE7E;cursor:pointer}
+.calc .result{background:var(--navy);color:#d9d2bf;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.calc .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.calc .row b{color:#fff;font-size:20px;font-weight:600}
+.calc .row.total{border-top:1px solid #ffffff22;padding-top:12px}
+.calc .row.total b{font-size:30px;color:#D4BE7E}
+.calc .bar{height:12px;border-radius:99px;background:#D4BE7E;overflow:hidden;margin-top:4px}
+.calc .bar span{display:block;height:100%;background:#8FA7D6}
+.calc .legend{font-size:13px;display:flex;gap:8px;align-items:center}
+.calc .legend i{width:12px;height:12px;border-radius:3px;display:inline-block}.calc .legend .a{background:#8FA7D6}.calc .legend .b{background:#D4BE7E;margin-left:10px}
+.calc .result .btn{justify-content:center;margin-top:6px}
+.calc-note{font-size:13.5px;color:var(--mute);margin-top:16px;max-width:900px}
+@media(max-width:820px){.calc{grid-template-columns:1fr;padding:20px}.calc .row.total b{font-size:24px}}
 /* footer */
 footer{background:var(--navy);color:#c9c3b2;padding:48px 0 32px;font-size:14px}
 footer .risk{background:#ffffff0f;border:1px solid #ffffff22;border-radius:12px;padding:16px 18px;color:#fff;font-weight:600;font-size:15px;margin-bottom:22px}
