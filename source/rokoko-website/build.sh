@@ -49,4 +49,7 @@ cat > "$OUT/sitemap.xml" <<EOF
 </urlset>
 EOF
 grep -rl '__SITE_URL__' "$OUT" | xargs sed -i "s#__SITE_URL__#${SITE_URL}#g"
+# Cache-busting: add a content hash to the stylesheet link so phones load the new CSS at once
+V=$(md5sum "$OUT/assets/site.css" | cut -c1-8)
+grep -rl '/assets/site.css"' "$OUT" --include=*.html | xargs sed -i "s#/assets/site.css\"#/assets/site.css?v=$V\"#g"
 echo "Built $OUT ($(du -sh "$OUT" | cut -f1))"
