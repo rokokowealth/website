@@ -1,0 +1,47 @@
+#!/bin/bash
+# Build the public Rokoko Wealth Partners website into an output folder.
+# Usage: SITE_URL=https://www.example.in ./build.sh <fund-data-dir> <out-dir>
+#   <fund-data-dir> holds funds.json and nav.json (made by fund-explorer/refresh.sh into /home/user/site)
+#   SITE_URL: the site's final address, no trailing slash (used for canonical links, sitemap, share image)
+set -euo pipefail
+HERE=/mnt/project-files/rokoko-website
+FE=/mnt/project-files/fund-explorer/site
+DATA=${1:?fund data dir}; OUT=${2:?out dir}; SITE_URL=${SITE_URL:-}
+rm -rf "$OUT"; mkdir -p "$OUT/fund-explorer"
+cp -r "$HERE/src/." "$OUT/"
+cp "$DATA/funds.json" "$DATA/nav.json" "$OUT/fund-explorer/"
+cp "$FE/logo-dark.svg" "$HERE/vendor/jspdf.umd.min.js" "$OUT/fund-explorer/"
+python3 -I - "$FE/index.html" "$OUT/fund-explorer/index.html" <<'PY'
+import re,sys
+s=open(sys.argv[1]).read()
+s=re.sub(r'<meta name="claude:search"[^>]*>',
+ '<meta name="description" content="Free mutual fund explorer by Rokoko Wealth Partners, Pune (ARN-341642): returns, risk, fund managers and riskometer for any equity or hybrid fund, fund comparison, and SIP, lumpsum, STP and SWP calculators on real NAVs.">\n'
+ '<link rel="canonical" href="__SITE_URL__/fund-explorer/">\n<meta property="og:title" content="Rokoko Fund Explorer">\n'
+ '<meta property="og:image" content="__SITE_URL__/assets/og-image.png">\n<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">',s,1)
+s=s.replace('<title>Rokoko Fund Explorer</title>','<title>Rokoko Fund Explorer | Mutual fund analysis and SIP calculators</title>',1)
+a='<img src="logo-dark.svg" alt="Rokoko Wealth Partners">'
+assert s.count(a)==1; s=s.replace(a,'<a href="/" aria-label="Rokoko Wealth Partners home">'+a+'</a>')
+t='<div class="wrap" id="tabs">'
+assert s.count(t)==1; s=s.replace(t,t+'<a href="/" style="opacity:.8">&larr; Home</a>')
+c='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'
+assert s.count(c)==1; s=s.replace(c,'jspdf.umd.min.js')
+f='</div></footer>'
+assert s.count(f)==1; s=s.replace(f,'<p><a href="/">Rokoko Wealth Partners home</a> · <a href="/disclosures/">Disclosures</a> · <a href="/disclosures/#grievance">Grievance redressal</a></p>'+f)
+open(sys.argv[2],'w').write(s)
+PY
+cat > "$OUT/robots.txt" <<EOF
+User-agent: *
+Allow: /
+Sitemap: ${SITE_URL}/sitemap.xml
+EOF
+D=$(date +%F)
+cat > "$OUT/sitemap.xml" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>${SITE_URL}/</loc><lastmod>$D</lastmod></url>
+<url><loc>${SITE_URL}/fund-explorer/</loc><lastmod>$D</lastmod></url>
+<url><loc>${SITE_URL}/disclosures/</loc><lastmod>$D</lastmod></url>
+</urlset>
+EOF
+grep -rl '__SITE_URL__' "$OUT" | xargs sed -i "s#__SITE_URL__#${SITE_URL}#g"
+echo "Built $OUT ($(du -sh "$OUT" | cut -f1))"

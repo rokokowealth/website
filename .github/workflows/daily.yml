@@ -1,0 +1,93 @@
+name: Refresh fund data and publish website
+
+on:
+  schedule:
+    - cron: "17 2 * * 1-6"   # 7:47 AM IST, Monday to Saturday
+  workflow_dispatch:          # "Run workflow" button in the Actions tab
+  push:
+    branches: [main]
+    paths: ["source/**", ".github/workflows/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Prepare folders the scripts expect
+        run: |
+          pip install -q openpyxl
+          sudo mkdir -p /home/user /mnt/project-files
+          sudo chown -R "$USER" /home/user /mnt/project-files
+          ln -s "$GITHUB_WORKSPACE/source/fund-explorer" /mnt/project-files/fund-explorer
+          ln -s "$GITHUB_WORKSPACE/source/rokoko-website" /mnt/project-files/rokoko-website
+
+      - name: Fetch fresh fund data (AMFI, mfapi.in, Kuvera)
+        if: github.event_name != 'push'
+        run: bash /mnt/project-files/fund-explorer/refresh.sh
+
+      - name: Reuse today's live data (code change only)
+        if: github.event_name == 'push'
+        run: |
+          mkdir -p /home/user/site
+          if ! curl -sfL -m 120 https://rokokowealth.in/fund-explorer/funds.json -o /home/user/site/funds.json \
+             || ! curl -sfL -m 120 https://rokokowealth.in/fund-explorer/nav.json -o /home/user/site/nav.json; then
+            echo "Live data not available, fetching fresh data instead"
+            bash /mnt/project-files/fund-explorer/refresh.sh
+          fi
+
+      - name: Check the data looks healthy
+        run: |
+          python3 -c "
+          import json, datetime as t
+          d = json.load(open('/home/user/site/funds.json'))
+          a = t.date.fromisoformat(d['asof']); n = len(d['funds'])
+          ter = sum(1 for f in d['funds'] if f.get('m', {}).get('ter') is not None)
+          print(f'NAV date {a}, {n} funds, {ter} with expense ratio')
+          assert n >= 800, 'too few funds'
+          assert (t.date.today() - a).days <= 5, 'data too old'
+          "
+
+      - name: Build the website
+        run: |
+          SITE_URL=https://rokokowealth.in bash source/rokoko-website/build.sh /home/user/site "$RUNNER_TEMP/site"
+          cp source/rokoko-website/vendor/jspdf-LICENSE.txt "$RUNNER_TEMP/site/fund-explorer/"
+          echo rokokowealth.in > "$RUNNER_TEMP/site/CNAME"
+          touch "$RUNNER_TEMP/site/.nojekyll"
+
+      - name: Save the fund-detail cache and the last-refresh date
+        if: github.event_name != 'push'
+        run: |
+          python3 -c "import json;print(json.load(open('/home/user/site/funds.json'))['asof'])" > source/last-refresh.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source/fund-explorer/cache source/last-refresh.txt
+          git diff --cached --quiet || (git commit -m "Daily data refresh $(cat source/last-refresh.txt)" && git push)
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
