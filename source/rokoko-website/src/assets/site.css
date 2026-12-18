@@ -171,3 +171,4 @@ html[lang=mr] .k,html[lang=mr] .eyebrow,html[lang=mr] .tool li.kf,html[lang=mr] 
 .tool .small{border-top:1px solid #ffffff1f;padding-top:14px}
 @media(max-width:860px){.tool{padding:26px 20px;gap:26px}.tool li{padding:14px}.tool li svg{width:36px;height:36px;padding:8px}.tool .tag{font-size:12.5px}}
 .tool li{align-items:flex-start}.tool .tag{margin-bottom:14px}
+@media(max-width:600px){#services .card{display:grid;grid-template-columns:52px 1fr;column-gap:14px;align-items:start;padding:18px}#services .card .ic{grid-row:span 2;width:52px;height:52px;margin:0}#services .card h3{margin:2px 0 4px;font-size:16.5px}#services .card p{margin:0;font-size:14.5px}#services .grid{gap:12px}}
