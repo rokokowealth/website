@@ -161,3 +161,5 @@ footer .fine{border-top:1px solid #ffffff1f;margin-top:26px;padding-top:18px;col
 @media(max-width:800px){.hero{padding:22px 0 40px}.hero .eyebrow{font-size:11px;margin-bottom:8px}.hero h1{font-size:25px;margin-bottom:.4em}.hero p.lead{font-size:15px;line-height:1.55;margin:0 0 .6em}.hero .btns{grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.hero .btns .btn{padding:12px 10px;font-size:14.5px}.hero .btns .btn.gold{grid-column:1/-1}}
 @media(max-width:800px){.hero{padding-top:30px}.hero h1{font-size:28px}.hero p.lead{font-size:16.5px;line-height:1.6}}
 @media(max-width:800px){.hero h1{font-size:31px}.hero p.lead{font-size:17px}html[lang=mr] .hero p.lead{font-size:18px}.hero .btns{margin-top:20px}}
+.tool .tag{color:#D4BE7E;font-weight:600;letter-spacing:.02em;margin-top:-.3em}.tool li.kf{background:none;border:0;padding:0 2px;color:#C2AB6B;font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:12.5px}
+html[lang=mr] .k,html[lang=mr] .eyebrow,html[lang=mr] .tool li.kf,html[lang=mr] .contact.cbox .l{letter-spacing:0;font-size:14px}
