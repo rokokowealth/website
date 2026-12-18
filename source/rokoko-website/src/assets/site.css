@@ -150,3 +150,4 @@ footer .fine{border-top:1px solid #ffffff1f;margin-top:26px;padding-top:18px;col
 .wa{position:fixed;right:18px;bottom:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 6px 18px #0003}
 .wa svg{width:30px;height:30px;color:#fff}
 @media print{.top,.wa{display:none}}
+.hero .badge{white-space:nowrap}.hero .badge b{white-space:normal}
