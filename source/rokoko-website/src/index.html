@@ -6,6 +6,8 @@
 <title>Rokoko Wealth Partners | Mutual Fund Distributor in Pune | ARN-341642</title>
 <meta name="description" content="Rokoko Wealth Partners is an AMFI-registered Mutual Fund Distributor in Pune (ARN-341642). SIP set-up, goal-based investing, online KYC help and a free mutual fund explorer to study any fund.">
 <link rel="canonical" href="__SITE_URL__/">
+<link rel="alternate" hreflang="en" href="__SITE_URL__/">
+<link rel="alternate" hreflang="mr" href="__SITE_URL__/mr/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rokoko Wealth Partners, Mutual Fund Distributor, Pune">
 <meta property="og:description" content="Growing wealth, together. SIPs, goal-based investing and a free fund explorer. AMFI-registered Mutual Fund Distributor, ARN-341642.">
@@ -33,6 +35,7 @@
   <a href="/fund-explorer/">Fund Explorer</a>
   <a href="#start">How to start</a>
   <a href="#about">About</a>
+  <a class="lang" href="/mr/" hreflang="mr" lang="mr">मराठी</a>
   <a class="cta" href="#contact">Contact us</a>
  </nav>
 </div></header>
@@ -164,6 +167,7 @@
  <div class="fine">© <span id="yr">2026</span> Rokoko Wealth Partners. All rights reserved.</div>
 </div></footer>
 <script>
+if(new URLSearchParams(location.search).get('lang')==='en')localStorage.setItem('lang','en');else if(localStorage.getItem('lang')==='mr'&&location.pathname==='/')location.replace('/mr/'+location.hash);
 const b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
 b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded',false)}));

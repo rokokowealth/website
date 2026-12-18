@@ -9,6 +9,7 @@ FE=/mnt/project-files/fund-explorer/site
 DATA=${1:?fund data dir}; OUT=${2:?out dir}; SITE_URL=${SITE_URL:-}
 rm -rf "$OUT"; mkdir -p "$OUT/fund-explorer"
 cp -r "$HERE/src/." "$OUT/"
+mkdir -p "$OUT/mr"; python3 -I "$HERE/tools/make_mr.py" "$HERE/src/index.html" "$OUT/mr/index.html"
 cp "$DATA/funds.json" "$DATA/nav.json" "$OUT/fund-explorer/"
 cp "$FE/logo-dark.svg" "$HERE/vendor/jspdf.umd.min.js" "$OUT/fund-explorer/"
 python3 -I - "$FE/index.html" "$OUT/fund-explorer/index.html" <<'PY'
@@ -42,6 +43,7 @@ cat > "$OUT/sitemap.xml" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>${SITE_URL}/</loc><lastmod>$D</lastmod></url>
+<url><loc>${SITE_URL}/mr/</loc><lastmod>$D</lastmod></url>
 <url><loc>${SITE_URL}/fund-explorer/</loc><lastmod>$D</lastmod></url>
 <url><loc>${SITE_URL}/disclosures/</loc><lastmod>$D</lastmod></url>
 </urlset>
