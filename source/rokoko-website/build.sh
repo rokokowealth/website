@@ -20,7 +20,10 @@ s=re.sub(r'<meta name="claude:search"[^>]*>',
  '<meta property="og:image" content="__SITE_URL__/assets/og-image.png">\n<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">',s,1)
 s=s.replace('<title>Rokoko Fund Explorer</title>','<title>Rokoko Fund Explorer | Mutual fund analysis and SIP calculators</title>',1)
 a='<img src="logo-dark.svg" alt="Rokoko Wealth Partners">'
-assert s.count(a)==1; s=s.replace(a,'<a href="/" aria-label="Rokoko Wealth Partners home">'+a+'</a>')
+lock='<img class="mark" src="/assets/icon.svg" alt="" width="52" height="52"><span class="wm"><span class="w1">ROKOKO</span><span class="w2">WEALTH PARTNERS</span><span class="w3">GROWING WEALTH, TOGETHER.</span></span>'
+assert s.count(a)==1; s=s.replace(a,'<a class="brand" href="/" aria-label="Rokoko Wealth Partners home">'+lock+'</a>')
+css='.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand .mark{height:52px!important;width:auto}.brand .wm{display:flex;flex-direction:column;line-height:1}.brand .w1{font-size:27px;font-weight:600;letter-spacing:.05em;color:#FAF7F0}.brand .w2{font-size:12.5px;font-weight:600;letter-spacing:.27em;color:#D4BE7E;margin-top:5px}.brand .w3{font-size:10px;font-weight:500;letter-spacing:.12em;color:#E8E1CF;margin-top:5px}@media(max-width:600px){.brand .mark{height:42px!important}.brand .w1{font-size:22px}.brand .w2{font-size:10.5px}.brand .w3{font-size:9px}}'
+assert s.count('</style>')==1; s=s.replace('</style>',css+'</style>')
 t='<div class="wrap" id="tabs">'
 assert s.count(t)==1; s=s.replace(t,t+'<a href="/" style="opacity:.8">&larr; Home</a>')
 c='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'
