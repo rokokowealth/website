@@ -159,3 +159,5 @@ footer .fine{border-top:1px solid #ffffff1f;margin-top:26px;padding-top:18px;col
 .hero h1{font-size:clamp(30px,4.2vw,46px)}.hero p.lead+p.lead{margin-top:-.2em}
 .grid.g4{grid-template-columns:repeat(4,1fr)}@media(max-width:1100px){.grid.g4{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.grid.g4{grid-template-columns:1fr}}
 @media(max-width:800px){.hero{padding:22px 0 40px}.hero .eyebrow{font-size:11px;margin-bottom:8px}.hero h1{font-size:25px;margin-bottom:.4em}.hero p.lead{font-size:15px;line-height:1.55;margin:0 0 .6em}.hero .btns{grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.hero .btns .btn{padding:12px 10px;font-size:14.5px}.hero .btns .btn.gold{grid-column:1/-1}}
+@media(max-width:800px){.hero{padding-top:30px}.hero h1{font-size:28px}.hero p.lead{font-size:16.5px;line-height:1.6}}
+@media(max-width:800px){.hero h1{font-size:31px}.hero p.lead{font-size:17px}html[lang=mr] .hero p.lead{font-size:18px}.hero .btns{margin-top:20px}}
