@@ -12,7 +12,7 @@ pip install -q openpyxl >/dev/null 2>&1 || true
 python3 - <<'PY'
 import json,re
 d=json.load(open('/home/user/mf/raw/all.json'))
-ex=re.compile(r'idcw|dividend|bonus|direct|liquid|overnight|debt|bond|gilt|credit|duration|money market|fmp|fixed (term|maturity)|interval|psu|floater|floating|corporate|series|capital protection|institutional|retail|annual|quarterly|monthly|weekly|daily|payout|reinvest|segregated|etf|fund of fund|fof|sdl|target maturity|crisil|g-sec|treasury|arbitrage|half yearly|income',re.I)
+ex=re.compile(r'idcw|dividend|bonus|direct|liquid|overnight|bond|gilt|credit|duration|money market|fmp|fixed (term|maturity)|interval|floater|floating|corporate|series|capital protection|institutional|retail|annual|quarterly|monthly|weekly|daily|payout|reinvest|segregated|etf|fund of fund|fof|sdl|target maturity|crisil|g-sec|treasury|half yearly',re.I)
 c=[x for x in d if re.search('growth',x['schemeName'],re.I) and not ex.search(x['schemeName']) and x['schemeCode']>=100000]
 json.dump(c,open('/home/user/mf/raw/cand.json','w'));print('candidates',len(c))
 PY

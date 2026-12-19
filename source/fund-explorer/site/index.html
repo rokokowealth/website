@@ -247,7 +247,7 @@ async function getJSON(u,w){const r=await fetch(u);const rd=r.body.getReader();l
 })();
 
 /* ---------- search ---------- */
-const norm=s=>s.toLowerCase().replace(/multi\s*-?\s*cap/g,'multicap').replace(/[^a-z0-9 ]/g,' ');
+const norm=s=>' '+s.toLowerCase().replace(/&/g,' and ').replace(/([a-z]+)\s*-?\s*cap\b/g,'$1cap').replace(/[^a-z0-9 ]/g,' ').replace(/\b(and|fund|funds|the|plan|scheme)\b/g,' ')+' ';
 function search(inp,list,pick,filter){
  let act=-1,res=[];
  const draw=()=>{const q=norm(inp.value).split(/\s+/).filter(Boolean);
