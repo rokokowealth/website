@@ -1,0 +1,35 @@
+# ============================================================
+# MARKET UPDATE  (मासिक मार्केट अपडेट)
+# Edit this file and press "Commit changes". The website updates
+# by itself in about 3 minutes. Lines starting with # are notes
+# and are not shown on the website.
+#
+# Rules: write each point on ONE line starting with "- ".
+#        "Label: text" makes the label bold.
+#        Facts only: no predictions, no fund names.
+# ============================================================
+
+TITLE_EN: Market Update · December 2026
+TITLE_MR: मार्केट अपडेट · डिसेंबर 2026
+DATE_EN: 19 December 2026
+DATE_MR: 19 डिसेंबर 2026
+
+EN:
+- Markets: The Nifty 50 is almost flat in 2026 so far. A Nifty 50 index fund is about 1.1% lower for the year as of 17 December, after a sharp fall in May and a recovery in November.
+- Interest rates: On 4 December, the RBI raised the repo rate by 0.50% to 6.00% to bring inflation under control. EMIs on loans linked to the repo rate may go up.
+- Inflation: Retail inflation was 6.17% in November (6.09% in October), driven mainly by food prices.
+- SIPs: In November, investors put ₹31,965 crore into mutual funds through about 10 crore SIP accounts.
+- For you: A flat year is normal in equity investing. When markets are lower, a SIP buys more units. If your goal is more than 5 years away, talk to us before stopping a SIP in a hurry.
+
+MR:
+- बाजार: 2026 मध्ये आतापर्यंत Nifty 50 जवळपास सपाट आहे. 17 डिसेंबरपर्यंत Nifty 50 index fund वर्षभरात सुमारे 1.1% खाली आहे. मे मध्ये मोठी घसरण झाली, आणि नोव्हेंबरमध्ये चांगली सुधारणा झाली.
+- व्याजदर: महागाई आटोक्यात आणण्यासाठी RBI ने 4 डिसेंबरला repo rate 0.50% ने वाढवून 6.00% केला. Repo rate शी जोडलेल्या कर्जांचे EMI वाढू शकतात.
+- महागाई: नोव्हेंबरमध्ये किरकोळ महागाई 6.17% झाली (ऑक्टोबरमध्ये 6.09%). मुख्य कारण अन्नधान्याचे भाव.
+- SIP: नोव्हेंबरमध्ये देशभरात सुमारे 10 कोटी SIP खात्यांमधून ₹31,965 कोटी गुंतवले गेले.
+- तुमच्यासाठी: Equity मध्ये एखादं वर्ष सपाट जाणं सामान्य आहे. बाजार खाली असताना SIP ला जास्त units मिळतात. तुमचं ध्येय 5 वर्षांहून जास्त दूर असेल, तर घाबरून SIP थांबवण्याआधी एकदा आमच्याशी बोला.
+
+SOURCES:
+- RBI monetary policy statement, 4 Dec 2026 | https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=64116
+- MoSPI CPI release, November 2026 | https://mospi.gov.in/uploads/latestReleases/latest_release_1797244360891_8394876e-f412-48b4-b0b5-0ebbf643aa45_Press_Release_of_CPI_for_November_2026.pdf
+- AMFI SIP data, November 2026 | https://www.amfiindia.com/mutual-fund
+- Nifty 50: AMFI NAV data in our Fund Explorer | /fund-explorer/

@@ -10,6 +10,10 @@ DATA=${1:?fund data dir}; OUT=${2:?out dir}; SITE_URL=${SITE_URL:-}
 rm -rf "$OUT"; mkdir -p "$OUT/fund-explorer"
 cp -r "$HERE/src/." "$OUT/"
 mkdir -p "$OUT/mr"; python3 -I "$HERE/tools/make_mr.py" "$HERE/src/index.html" "$OUT/mr/index.html"
+# Market Update: the owner edits market-update.txt at the top of the repository
+UPD="${UPDATE_FILE:-$HERE/../../market-update.txt}"
+python3 -I "$HERE/tools/render_update.py" "$UPD" "$OUT/index.html" en
+python3 -I "$HERE/tools/render_update.py" "$UPD" "$OUT/mr/index.html" mr
 cp "$DATA/funds.json" "$DATA/nav.json" "$OUT/fund-explorer/"
 cp "$FE/logo-dark.svg" "$HERE/vendor/jspdf.umd.min.js" "$OUT/fund-explorer/"
 python3 -I - "$FE/index.html" "$OUT/fund-explorer/index.html" <<'PY'

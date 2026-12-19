@@ -6,7 +6,7 @@ on:
   workflow_dispatch:          # "Run workflow" button in the Actions tab
   push:
     branches: [main]
-    paths: ["source/**", ".github/workflows/**"]
+    paths: ["source/**", ".github/workflows/**", "market-update.txt"]
 
 permissions:
   contents: write

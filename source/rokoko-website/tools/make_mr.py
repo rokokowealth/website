@@ -11,7 +11,6 @@ T=[
 ('<a href="#services">Services</a>','<a href="#services">सेवा</a>'),
 ('<a href="#sip">SIP Calculator</a>','<a href="#sip">SIP कॅल्क्युलेटर</a>'),
 ('<a href="/fund-explorer/">Fund Explorer</a>\n  <a href="#start">','<a href="/fund-explorer/">Fund Explorer</a>\n  <a href="#start">'),
-('<a href="#start">How to start</a>','<a href="#start">सुरुवात कशी?</a>'),
 ('<a href="#about">About</a>','<a href="#about">आमच्याबद्दल</a>'),
 ('>Contact us</a>','>संपर्क करा</a>'),
 ('<a class="lang" href="/mr/" hreflang="mr" lang="mr">मराठी</a>','<a class="lang" href="/?lang=en" hreflang="en" lang="en">English</a>'),
@@ -95,6 +94,7 @@ T=[
 ('<h3>Lump Sum, STP &amp; SWP</h3>', '<h3>एकरकमी गुंतवणूक, STP आणि SWP</h3>'),
 ('Invest in one go, move money in steps, or withdraw a regular amount.', 'एकदम गुंतवा, टप्प्याटप्प्याने हलवा, किंवा दरमहा ठराविक रक्कम काढा.'),
 ('<a href="/learn/">Learn</a>', '<a href="/mr/learn/">माहिती</a>'),
+('<a href="#update">Market Update</a>', '<a href="#update">मार्केट अपडेट</a>'),
 ]
 for o,n in T:
     if o==n: continue
