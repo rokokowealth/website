@@ -130,6 +130,22 @@ table.hold .x{border:0;background:none;color:#9a8f78;font-size:20px;cursor:point
 .legend{font-size:13px;color:var(--mute);margin-top:10px}
 @media(max-width:860px){.steps,.steps.steps-v{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.addrow{grid-template-columns:1fr}}
 @media(max-width:600px){.card{padding:18px}.tile .v{font-size:21px}.fund .val{text-align:left}.cmp{font-size:13.5px}.cmp th,.cmp td{padding:7px 3px}.cmp th{font-size:10.5px;white-space:normal}.cmp .chip{font-size:11px;padding:2px 6px}table.hold .hide-s{display:none}table.hold input{width:96px}}
+#summary{border:2px solid var(--navy)}
+#summary .sh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+#summary .office{font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#8a2a2a;border:1px solid #e3b4b4;background:#fbeeee;border-radius:6px;padding:3px 8px}
+#summary h3{font-size:16px;margin:18px 0 8px}
+.vt{width:100%;border-collapse:collapse;font-size:14px}
+.vt th{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:600;text-align:left;padding:6px;border-bottom:1px solid var(--line)}
+.vt td{padding:8px 6px;border-bottom:1px solid #f0ebdf;vertical-align:top}
+.vt td.n{white-space:nowrap;text-align:right}
+.vt .why{font-size:13px;color:var(--mute)}
+.vb{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.vb.s{background:#e6efe6;color:#2f6b3a}.vb.w{background:#f6ecd2;color:#7a5d1c}.vb.r{background:#f7dede;color:#8a2a2a}.vb.y{background:#eee;color:#555}
+#summary ul{margin:0;padding-left:20px;font-size:14px;color:#2c3650}
+#summary li{margin-bottom:4px}
+#summary .rule{font-size:12.5px;color:var(--mute);margin-top:12px}
+body.print-summary main.ph>*:not(#res),body.print-summary #res>*:not(#summary),body.print-summary .ph-hero,body.print-summary footer,body.print-summary .top{display:none!important}
+@media print{body.print-summary #summary{border:0;padding:0;margin:0;font-size:11px}body.print-summary .vt{font-size:10.5px}body.print-summary .vt td{padding:4px}body.print-summary #summary h3{font-size:13px;margin:10px 0 4px}body.print-summary #summary ul{font-size:11px}body.print-summary #summary li{margin-bottom:1px}body.print-summary #summary h2{font-size:18px}body.print-summary main.ph{padding:0}body.print-summary #summary .no-print{display:none}}
 @media print{.top,.ph-hero .safe,#inputCard,#howCard,.no-print,.cta-box .bt,footer .links{display:none!important}body{background:#fff}.ph-hero{padding:18px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.tile,.cta-box,footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}.fund,.card{break-inside:avoid}}
 </style>
 </head>
@@ -226,6 +242,16 @@ table.hold .x{border:0;background:none;color:#9a8f78;font-size:20px;cursor:point
   <div class="card"><h2>Fund by fund</h2><p class="sub">Each fund next to the median (middle) fund of its own category. Returns are yearly averages of the Regular plan, as on the date shown.</p><div id="funds"></div>
    <p class="legend">Each chip compares the fund with its category median. <span class="chip up">Green</span> means the fund looks better on that fact (higher return, or lower volatility, smaller fall or lower expense ratio); <span class="chip dn">Gold</span> means it looks weaker.</p></div>
   <div class="card" id="nocovCard" hidden><h2>Not covered in this check</h2><p class="sub">These are debt, index, ETF, fund-of-fund or other schemes that our Fund Explorer does not track yet. They are counted in your total value only.</p><ul class="nocov" id="nocov"></ul></div>
+  <div class="card" id="summary">
+   <div class="sh"><div><span class="k">One-page summary</span><h2 style="margin:0">Health check summary</h2><p class="sub" id="sumMeta" style="margin:4px 0 0"></p></div><span class="office">ROKOKO OFFICE USE ONLY · NOT FOR THE CLIENT</span></div>
+   <h3>Each fund at a glance</h3>
+   <div style="overflow-x:auto"><table class="vt"><thead><tr><th>Fund</th><th style="text-align:right">Value</th><th>Status</th><th>Why</th></tr></thead><tbody id="sumFunds"></tbody></table></div>
+   <h3>Portfolio points</h3><ul id="sumPort"></ul>
+   <h3>Check before suggesting anything</h3>
+   <ul><li>Client's goal and when the money is needed; equity only for 5+ years.</li><li>Riskometer matches the client's risk profile; note suitability in the file.</li><li>Exit load, capital gains tax and ELSS lock-in before any switch.</li><li>A new fund should not repeat a category the client already holds.</li></ul>
+   <p class="rule">How the status is set: <b>Steady</b> = at most 1 weak sign and above the category median in 60%+ of rolling 3-yr periods. <b>Review</b> = 3 or more weak signs. <b>Watch</b> = everything in between. Weak signs: 3-yr rank in lower half, 5-yr rank in lower half, rolling record under 40%, biggest fall larger than median, expense ratio 0.25%+ above median. Based on past data only.</p>
+   <div class="row no-print" style="margin-top:14px"><button class="btn navy" id="printSum" type="button">Print this summary (1 page)</button></div>
+  </div>
   <div class="cta-box"><div><h3>Want to go through this together?</h3><p>Indraneel Sadalge, Rokoko Wealth Partners · +91 73505 69696</p></div>
    <div class="bt"><a class="btn gold" id="wa" href="https://wa.me/917350569696" target="_blank" rel="noopener">WhatsApp us</a><button class="btn ghost" id="print" type="button">Save as PDF</button></div></div>
   <p class="note">This health check shows past data and plain facts only. It is not a recommendation to buy, sell, hold or switch any scheme. Past performance may or may not be sustained in future. Category median, ranks and returns come from AMFI and fund NAV data for Regular Growth plans; Direct plans are compared using the same scheme’s Regular plan data. Expense ratios are for the Regular plan. Rokoko Wealth Partners is an AMFI-registered Mutual Fund Distributor (ARN-341642) and may earn commission from the fund houses on Regular plans.</p>
@@ -448,6 +474,28 @@ function peersTable(f){
    <div class="pw"><table><thead><tr><th>#</th><th>Fund (Regular plan)</th><th>1 yr</th><th>3 yr</th><th>5 yr</th><th>Above median*</th><th>Volatility</th><th>Biggest fall</th><th>Exp. ratio</th></tr></thead><tbody>${body}</tbody></table></div>
    <p>Sorted by 3-year return only, as on ${fmtD(DATA.asof)}. *Share of rolling 3-year periods in which the fund beat the category median. Rankings change often; a higher past return is not a recommendation and may not continue. Look at all the columns together, and talk to us before making any change.</p></details>`;
 }
+
+function verdict(f){
+  if(f.r3==null)return {k:'y',t:'Too new',why:['Less than 3 years of history']};
+  const c=DATA.cats[f.k]||{},rk=f.rk||{},weak=[],good=[];
+  const half=r=>r&&r[0]/r[1]>0.5;
+  if(rk.r3)(half(rk.r3)?weak:good).push(`3-yr rank ${rk.r3[0]}/${rk.r3[1]}`);
+  if(rk.r5)(half(rk.r5)?weak:good).push(`5-yr rank ${rk.r5[0]}/${rk.r5[1]}`);
+  if(f.rbeat!=null){if(f.rbeat<40)weak.push(`rolling record ${f.rbeat}%`);else if(f.rbeat>=60)good.push(`rolling record ${f.rbeat}%`)}
+  if(f.dd!=null&&c.dd!=null&&f.dd<c.dd)weak.push(`bigger fall (${f.dd.toFixed(0)}% vs ${c.dd.toFixed(0)}%)`);
+  const t=f.m?.ter,tm=CATTER[f.k];if(t!=null&&tm!=null&&t>tm+0.25)weak.push(`expense ratio ${t.toFixed(2)}% vs ${tm.toFixed(2)}%`);
+  const k=weak.length>=3?'r':(weak.length<=1&&f.rbeat!=null&&f.rbeat>=60)?'s':'w';
+  return {k,t:{r:'Review',s:'Steady',w:'Watch'}[k],why:weak.length?['Weak: '+weak.join(', ')].concat(good.length?['Good: '+good.join(', ')]:[]):['Good: '+good.join(', ')]};
+}
+function buildSummary(cov,nc,tot,P,cats){
+  $('sumMeta').textContent=`${H.length} holdings · ${inrS(tot)} · fund data as on ${fmtD(DATA.asof)} · prepared ${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}`;
+  const rows=cov.map(h=>({h,f:fundOf(h),v:verdict(fundOf(h))})).sort((a,b)=>({r:0,w:1,y:2,s:3}[a.v.k]-{r:0,w:1,y:2,s:3}[b.v.k])||b.h.value-a.h.value);
+  $('sumFunds').innerHTML=rows.map(({h,f,v})=>`<tr><td><b>${esc(f.n)}</b>${h.plan==='D'?' <span class="tag d">Direct</span>':''}<div class="why">${esc(f.k)}</div></td><td class="n">${inrS(h.value)}<div class="why">${(h.value/tot*100).toFixed(0)}%</div></td><td><span class="vb ${v.k}">${v.t}</span></td><td class="why">${v.why.map(esc).join('<br>')}</td></tr>`).join('')
+   +nc.map(h=>`<tr><td>${esc(h.name)}</td><td class="n">${inrS(h.value)}</td><td><span class="vb y">Not covered</span></td><td class="why">Check separately (debt, index, ETF or other)</td></tr>`).join('');
+  $('sumPort').innerHTML=P.filter(([c])=>c!=='ok').map(([,,t])=>{const i=t.indexOf('</b>');let r=i<0?t:t.slice(0,i+4);const rest=i<0?'':t.slice(i+4).split('. ')[0];if(rest&&rest.length<90&&!/^\s*(Funds of one|These bet|Make sure|Direct plans cost|Payouts)/.test(rest))r+=rest;return `<li>${r}</li>`}).join('')||'<li>No portfolio-level points.</li>';
+}
+$('printSum').onclick=()=>{document.body.classList.add('print-summary');window.print()};
+window.addEventListener('afterprint',()=>document.body.classList.remove('print-summary'));
 $('run').onclick=async()=>{
   await dataReady;
   H=H.filter(h=>h.value>0);renderHold();
@@ -505,13 +553,14 @@ $('run').onclick=async()=>{
       <div class="facts">${rk3?`<span>3-yr rank in category: <b>${rk3[0]} of ${rk3[1]}</b></span>`:''}${f.rbeat!=null?`<span>Beat category median in <b>${f.rbeat}%</b> of rolling 3-yr periods</span>`:''}${m.aum!=null?`<span>Fund size: <b>₹${Math.round(m.aum).toLocaleString('en-IN')} Cr</b></span>`:''}
       <a class="more" href="/fund-explorer/#fund-${f.c}" target="_blank" rel="noopener">Full details in Fund Explorer →</a></div>${shortFacts(f)}${peersTable(f)}</div>`}).join('')||'<p class="sub">None of your funds are covered by this check yet.</p>';
   $('nocovCard').hidden=!nc.length;
+  buildSummary(cov,nc,tot,P,cats);
   $('nocov').innerHTML=nc.map(h=>`<li>${esc(h.name)} ${h.plan==='D'?'<span class="tag d">Direct</span>':''} · ${inr(h.value)}</li>`).join('');
   $('wa').href='https://wa.me/917350569696?text='+encodeURIComponent('Hello Indraneel, I used the Portfolio Health Check and would like to go through it with you.');
   $('res').style.display='block';
   $('res').scrollIntoView({behavior:'smooth',block:'start'});
 };
 $('print').onclick=()=>window.print();
-window.addEventListener('beforeprint',()=>document.querySelectorAll('details.peers').forEach(d=>d.open=true));
+window.addEventListener('beforeprint',()=>{if(!document.body.classList.contains('print-summary'))document.querySelectorAll('details.peers').forEach(d=>d.open=true)});
 </script>
 </body>
 </html>
