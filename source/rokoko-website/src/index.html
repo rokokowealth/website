@@ -172,7 +172,7 @@
  <div class="fine">© <span id="yr">2026</span> Rokoko Wealth Partners. All rights reserved.</div>
 </div></footer>
 <script>
-if(new URLSearchParams(location.search).get('lang')==='en')localStorage.setItem('lang','en');else if(localStorage.getItem('lang')==='mr'&&location.pathname==='/')location.replace('/mr/'+location.hash);
+if(new URLSearchParams(location.search).get('lang')==='en')localStorage.setItem('lang','en');else if(localStorage.getItem('lang')==='mr'&&location.pathname==='/')location.replace('/mr/'+location.search+location.hash);
 const b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
 b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded',false)}));
@@ -196,6 +196,10 @@ function go(el){const y=el.getBoundingClientRect().top+scrollY-(top?top.offsetHe
  const y0=scrollY,d=y-y0,ms=Math.min(1100,Math.max(550,Math.abs(d)*.45));let t0;
  const step=ts=>{t0??=ts;const k=Math.min(1,(ts-t0)/ms);scrollTo(0,y0+d*ease(k));if(k<1)requestAnimationFrame(step);else{el.classList.remove('arrive');void el.offsetWidth;el.classList.add('arrive')}};
  requestAnimationFrame(step)}
+/* Open straight at a section from a shared link: /?go=sip or /#sip (works in Instagram/WhatsApp in-app browsers) */
+const tgt=new URLSearchParams(location.search).get('go')||location.hash.slice(1);
+if(tgt){const jump=()=>{const el=document.getElementById(tgt);if(el)scrollTo(0,el.getBoundingClientRect().top+scrollY-(top?top.offsetHeight:0)-8)};
+ if('scrollRestoration' in history)history.scrollRestoration='manual';jump();addEventListener('load',()=>{jump();setTimeout(jump,300)});document.fonts&&document.fonts.ready.then(jump)}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const el=id&&document.getElementById(id);if(!el)return;
  e.preventDefault();history.pushState(null,'','#'+id);go(el)});
 })();

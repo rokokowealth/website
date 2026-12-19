@@ -14,7 +14,7 @@ T=[
 ('<a href="#about">About</a>','<a href="#about">आमच्याबद्दल</a>'),
 ('>Contact us</a>','>संपर्क करा</a>'),
 ('<a class="lang" href="/mr/" hreflang="mr" lang="mr">मराठी</a>','<a class="lang" href="/?lang=en" hreflang="en" lang="en">English</a>'),
-("if(new URLSearchParams(location.search).get('lang')==='en')localStorage.setItem('lang','en');else if(localStorage.getItem('lang')==='mr'&&location.pathname==='/')location.replace('/mr/'+location.hash);\n",''),
+("if(new URLSearchParams(location.search).get('lang')==='en')localStorage.setItem('lang','en');else if(localStorage.getItem('lang')==='mr'&&location.pathname==='/')location.replace('/mr/'+location.search+location.hash);\n",''),
 ('>Mutual fund distribution · Pune<','>म्युच्युअल फंड गुंतवणूक · पुणे<'),
 ('<h1>Building Financial Goals Through Disciplined Investing.</h1>', '<h1>शिस्तबद्ध गुंतवणुकीतून आर्थिक ध्येयांकडे.</h1>'),
 ('At Rokoko Wealth Partners, we simplify mutual fund investing through personalised service, transparency and ongoing support.', 'रोकोको वेल्थ पार्टनर्समध्ये आम्ही म्युच्युअल फंड गुंतवणूक सोपी करतो: प्रत्येकाकडे वैयक्तिक लक्ष, पूर्ण पारदर्शकता आणि कायमची साथ.'),
