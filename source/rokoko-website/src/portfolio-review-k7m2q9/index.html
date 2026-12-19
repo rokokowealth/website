@@ -184,7 +184,7 @@ table.hold .x{border:0;background:none;color:#9a8f78;font-size:20px;cursor:point
   <p class="sub">Your PDF is read on this device only. Nothing is uploaded or saved.</p>
   <div class="tabs2" role="tablist" id="inTabs">
    <button class="on" data-t="pdf" role="tab">Add my CAS (PDF)</button>
-   <button data-t="manual" role="tab">Add funds by hand</button>
+   <button data-t="manual" role="tab">Add funds manually</button>
   </div>
   <div id="t-pdf">
    <label class="drop" id="drop" for="file">
@@ -209,9 +209,9 @@ table.hold .x{border:0;background:none;color:#9a8f78;font-size:20px;cursor:point
   <div class="msg" id="msg"></div>
   <div id="holdWrap" hidden>
    <h3 style="margin:24px 0 4px">Your funds</h3>
-   <p class="sub" style="margin-bottom:6px">Check the list. You can correct a value, remove a fund, or add one by hand.</p>
+   <p class="sub" style="margin-bottom:6px">Check the list. You can correct a value, remove a fund, or add one manually.</p>
    <div style="overflow-x:auto"><table class="hold"><thead><tr><th>Fund</th><th class="hide-s">Category</th><th style="text-align:right">Value (₹)</th><th></th></tr></thead><tbody id="holdBody"></tbody></table></div>
-   <div class="row"><button class="btn gold" id="run">Show my health check</button><button class="btn navy no-print" id="addMore" type="button">+ Add a fund by hand</button></div>
+   <div class="row"><button class="btn gold" id="run">Show my health check</button><button class="btn navy no-print" id="addMore" type="button">+ Add a fund manually</button></div>
   </div>
  </div>
 
@@ -399,14 +399,14 @@ $('go').onclick=async()=>{
     const buf=new Uint8Array(await file.arrayBuffer());
     const text=await pdfText(buf,$('pw').value);
     const rows=parseCas(text);
-    if(!rows.length){showMsg('err','No mutual fund holdings were found in this PDF. Please check that it is a CAS with current holdings (not a transaction-only statement), or add your funds by hand.');return}
+    if(!rows.length){showMsg('err','No mutual fund holdings were found in this PDF. Please check that it is a CAS with current holdings (not a transaction-only statement), or add your funds manually.');return}
     H=toHoldings(rows);renderHold();
     const nc=H.filter(h=>!h.code).length;
     showMsg('info',`Found <b>${H.length}</b> fund${H.length>1?'s':''} worth <b>${inr(H.reduce((s,h)=>s+h.value,0))}</b>${nc?` (${nc} not covered by this check)`:''}. Please check the list, then tap <b>Show my health check</b>.`);
     $('holdWrap').scrollIntoView({behavior:'smooth',block:'start'});
   }catch(e){
     if(e?.name==='PasswordException')showMsg('err',e.code===2?'That password did not open the PDF. Please try again. Use the password shown by MFCentral, or the one you chose on CAMS.':'This PDF is password protected. Please type its password above.');
-    else{console.error(e);showMsg('err','This PDF could not be read. Please try the CAS PDF exactly as it came in the email, or add your funds by hand.')}
+    else{console.error(e);showMsg('err','This PDF could not be read. Please try the CAS PDF exactly as it came in the email, or add your funds manually.')}
   }finally{b.disabled=false;b.textContent='Check my portfolio';file&&($('file').value='')}
 };
 
