@@ -107,6 +107,19 @@ table.hold .x{border:0;background:none;color:#9a8f78;font-size:20px;cursor:point
 .fund .facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13.5px;color:var(--mute)}
 .fund .facts b{color:var(--ink);font-weight:600}
 .fund a.more{font-size:14px;font-weight:600;text-decoration:none}
+.fund .short{margin-top:12px;background:var(--cream);border-left:3px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:14.5px;color:#2c3650;line-height:1.6}
+.fund .short b{color:var(--ink)}
+.peers{margin-top:12px;border-top:1px solid #f0ebdf;padding-top:10px}
+.peers summary{cursor:pointer;color:var(--gold-d);font-weight:600;font-size:14.5px}
+.peers .pw{overflow-x:auto;margin-top:10px}
+.peers table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:620px}
+.peers th{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:600;text-align:right;padding:6px;border-bottom:1px solid var(--line)}
+.peers td{padding:7px 6px;border-bottom:1px solid #f3eee3;text-align:right;white-space:nowrap}
+.peers th:nth-child(-n+2),.peers td:nth-child(-n+2){text-align:left}
+.peers td:nth-child(2){white-space:normal;min-width:180px}
+.peers tr.me td{background:#f6efdc;font-weight:600}
+.peers tr.gap td{color:var(--mute);text-align:center;font-size:12px;padding:3px}
+.peers p{font-size:12.5px;color:var(--mute);margin:8px 0 0}
 .nocov{font-size:14.5px;color:#2c3650}
 .nocov li{margin-bottom:6px}
 .cta-box{background:var(--navy);color:var(--cream);border-radius:16px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:8px}
@@ -407,6 +420,34 @@ function sumBy(arr,key){const m=new Map();for(const x of arr){const k=key(x);m.s
 function chip(v,med,lowerBetter,fall){if(v==null||med==null)return '<span class="chip na">–</span>';if(v===med)return '<span class="chip na">Same</span>';const hi=v>med,good=lowerBetter?!hi:hi;
   const t=fall?(hi?'Smaller':'Bigger'):(hi?'Higher':'Lower');return `<span class="chip ${good?'up':'dn'}">${t}</span>`}
 
+
+const ORD=n=>{const v=n%100;return n+(v>=11&&v<=13?'th':['th','st','nd','rd'][n%10]||'th')};
+function band(r){const q=r[0]/r[1];return q<=.25?'top quarter':q<=.5?'upper half':q<=.75?'lower half':'bottom quarter'}
+function shortFacts(f){
+  const c=DATA.cats[f.k]||{},m=f.m||{},rk=f.rk||{},bits=[];
+  if(rk.r3)bits.push(`ranks <b>${ORD(rk.r3[0])} of ${rk.r3[1]}</b> on 3-year return (${band(rk.r3)})`);
+  if(rk.r5)bits.push(`<b>${ORD(rk.r5[0])} of ${rk.r5[1]}</b> on 5-year return (${band(rk.r5)})`);
+  if(f.rbeat!=null)bits.push(`was above the category median in <b>${f.rbeat}%</b> of rolling 3-year periods`);
+  const more=[];
+  if(f.vol!=null&&c.vol!=null)more.push(`its ups and downs (volatility) were <b>${f.vol<c.vol?'smaller':'larger'}</b> than the median fund's`);
+  if(f.dd!=null&&c.dd!=null)more.push(`its biggest fall in 5 years was <b>${f.dd>c.dd?'smaller':'larger'}</b>`);
+  if(m.ter!=null&&CATTER[f.k]!=null)more.push(`its expense ratio is <b>${m.ter<=CATTER[f.k]?'lower':'higher'}</b>`);
+  if(!bits.length&&!more.length)return '';
+  return `<div class="short"><b>In short:</b> Among ${esc(f.k)} funds, this fund ${bits.join(', ')||'has under 3 years of history'}${more.length?'. Compared with the category, '+more.join(', '):''}.</div>`;
+}
+function peersTable(f){
+  const L=DATA.funds.filter(x=>x.k===f.k&&x.r3!=null).sort((a,b)=>b.r3-a.r3);
+  if(L.length<3)return '';
+  const i=L.findIndex(x=>x.c===f.c),show=L.slice(0,5);
+  const row=(x,n)=>`<tr class="${x.c===f.c?'me':''}"><td>${n}</td><td>${esc(x.n)}${x.c===f.c?' (yours)':''}</td><td>${pct(x.r1)}</td><td>${pct(x.r3)}</td><td>${pct(x.r5)}</td><td>${x.rbeat!=null?x.rbeat+'%':'–'}</td><td>${x.vol!=null?x.vol.toFixed(1)+'%':'–'}</td><td>${x.dd!=null?x.dd.toFixed(1)+'%':'–'}</td><td>${x.m?.ter!=null?x.m.ter.toFixed(2)+'%':'–'}</td></tr>`;
+  let body=show.map((x,k)=>row(x,k+1)).join('');
+  if(i>=5)body+=`<tr class="gap"><td colspan="9">…</td></tr>`+row(L[i],i+1);
+  const c=DATA.cats[f.k]||{};
+  body+=`<tr class="gap"><td colspan="9"></td></tr><tr><td></td><td><i>Category median</i></td><td>${pct(c.r1)}</td><td>${pct(c.r3)}</td><td>${pct(c.r5)}</td><td>50%</td><td>${c.vol!=null?c.vol.toFixed(1)+'%':'–'}</td><td>${c.dd!=null?c.dd.toFixed(1)+'%':'–'}</td><td>${CATTER[f.k]!=null?CATTER[f.k].toFixed(2)+'%':'–'}</td></tr>`;
+  return `<details class="peers"><summary>See how other ${esc(f.k)} funds compare (${L.length} funds with 3 years of history)</summary>
+   <div class="pw"><table><thead><tr><th>#</th><th>Fund (Regular plan)</th><th>1 yr</th><th>3 yr</th><th>5 yr</th><th>Above median*</th><th>Volatility</th><th>Biggest fall</th><th>Exp. ratio</th></tr></thead><tbody>${body}</tbody></table></div>
+   <p>Sorted by 3-year return only, as on ${fmtD(DATA.asof)}. *Share of rolling 3-year periods in which the fund beat the category median. Rankings change often; a higher past return is not a recommendation and may not continue. Look at all the columns together, and talk to us before making any change.</p></details>`;
+}
 $('run').onclick=async()=>{
   await dataReady;
   H=H.filter(h=>h.value>0);renderHold();
@@ -462,7 +503,7 @@ $('run').onclick=async()=>{
         return `<tr><td>${l}</td><td><b>${fm(v)}</b></td><td>${fm(md)}</td><td>${chip(v,md,lb,l.startsWith('Biggest'))}</td></tr>`}).join('')}
       </tbody></table>
       <div class="facts">${rk3?`<span>3-yr rank in category: <b>${rk3[0]} of ${rk3[1]}</b></span>`:''}${f.rbeat!=null?`<span>Beat category median in <b>${f.rbeat}%</b> of rolling 3-yr periods</span>`:''}${m.aum!=null?`<span>Fund size: <b>₹${Math.round(m.aum).toLocaleString('en-IN')} Cr</b></span>`:''}
-      <a class="more" href="/fund-explorer/#fund-${f.c}" target="_blank" rel="noopener">Full details in Fund Explorer →</a></div></div>`}).join('')||'<p class="sub">None of your funds are covered by this check yet.</p>';
+      <a class="more" href="/fund-explorer/#fund-${f.c}" target="_blank" rel="noopener">Full details in Fund Explorer →</a></div>${shortFacts(f)}${peersTable(f)}</div>`}).join('')||'<p class="sub">None of your funds are covered by this check yet.</p>';
   $('nocovCard').hidden=!nc.length;
   $('nocov').innerHTML=nc.map(h=>`<li>${esc(h.name)} ${h.plan==='D'?'<span class="tag d">Direct</span>':''} · ${inr(h.value)}</li>`).join('');
   $('wa').href='https://wa.me/917350569696?text='+encodeURIComponent('Hello Indraneel, I used the Portfolio Health Check and would like to go through it with you.');
@@ -470,6 +511,7 @@ $('run').onclick=async()=>{
   $('res').scrollIntoView({behavior:'smooth',block:'start'});
 };
 $('print').onclick=()=>window.print();
+window.addEventListener('beforeprint',()=>document.querySelectorAll('details.peers').forEach(d=>d.open=true));
 </script>
 </body>
 </html>
