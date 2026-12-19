@@ -94,6 +94,7 @@ T=[
 ('<b>Retirement Planning</b>An illustration of the corpus you may need.', '<b>निवृत्तीचं नियोजन</b>निवृत्तीसाठी किती रक्कम लागेल याचं उदाहरण.'),
 ('<h3>Lump Sum, STP &amp; SWP</h3>', '<h3>एकरकमी गुंतवणूक, STP आणि SWP</h3>'),
 ('Invest in one go, move money in steps, or withdraw a regular amount.', 'एकदम गुंतवा, टप्प्याटप्प्याने हलवा, किंवा दरमहा ठराविक रक्कम काढा.'),
+('<a href="/learn/">Learn</a>', '<a href="/mr/learn/">माहिती</a>'),
 ]
 for o,n in T:
     if o==n: continue

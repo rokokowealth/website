@@ -46,6 +46,8 @@ cat > "$OUT/sitemap.xml" <<EOF
 <url><loc>${SITE_URL}/mr/</loc><lastmod>$D</lastmod></url>
 <url><loc>${SITE_URL}/fund-explorer/</loc><lastmod>$D</lastmod></url>
 <url><loc>${SITE_URL}/disclosures/</loc><lastmod>$D</lastmod></url>
+<url><loc>${SITE_URL}/learn/</loc><lastmod>$D</lastmod></url>
+<url><loc>${SITE_URL}/mr/learn/</loc><lastmod>$D</lastmod></url>
 </urlset>
 EOF
 grep -rl '__SITE_URL__' "$OUT" | xargs sed -i "s#__SITE_URL__#${SITE_URL}#g"

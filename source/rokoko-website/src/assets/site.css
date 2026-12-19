@@ -172,3 +172,10 @@ html[lang=mr] .k,html[lang=mr] .eyebrow,html[lang=mr] .tool li.kf,html[lang=mr] 
 @media(max-width:860px){.tool{padding:26px 20px;gap:26px}.tool li{padding:14px}.tool li svg{width:36px;height:36px;padding:8px}.tool .tag{font-size:12.5px}}
 .tool li{align-items:flex-start}.tool .tag{margin-bottom:14px}
 @media(max-width:600px){#services .card{display:grid;grid-template-columns:52px 1fr;column-gap:14px;align-items:start;padding:18px}#services .card .ic{grid-row:span 2;width:52px;height:52px;margin:0}#services .card h3{margin:2px 0 4px;font-size:16.5px}#services .card p{margin:0;font-size:14.5px}#services .grid{gap:12px}}
+.learn .k{color:#A08B4F;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px}html[lang=mr] .learn .k{letter-spacing:0;font-size:14px}
+.qa{background:#fff;border:1px solid #e6dfcd;border-radius:14px;margin:0 0 12px;padding:0 20px;transition:border-color .2s}.qa[open]{border-color:#A08B4F}
+.qa summary{cursor:pointer;list-style:none;padding:17px 30px 17px 0;font-weight:600;color:#162541;font-size:17px;position:relative}.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";position:absolute;right:0;top:12px;font-size:24px;color:#A08B4F;font-weight:400}.qa[open] summary::after{content:"–"}
+.qa p{margin:0 0 18px;color:#4a5468}
+.learn-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#162541;color:#FAF7F0;border-radius:16px;padding:20px 24px;margin:26px 0}.learn-cta p{margin:0;font-weight:600}
+.learn-cta p{color:#fff!important}.learn .small{font-size:13.5px;color:#6b7385;margin-top:18px}
