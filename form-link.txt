@@ -1,0 +1,8 @@
+# ============================================================
+# ONBOARDING FORM LINKS (ऑनबोर्डिंग फॉर्मच्या links)
+# Change a link here and press "Commit changes". The website
+# updates by itself in about 3 minutes.
+# Lines starting with # are notes and are not shown.
+# ============================================================
+RESIDENT: https://forms.gle/koNVGbm2MCMkp1Bw8
+NRI: https://forms.gle/JQh774BTeCyb685x6

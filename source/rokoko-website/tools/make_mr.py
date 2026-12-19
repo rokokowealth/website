@@ -95,6 +95,7 @@ T=[
 ('Invest in one go, move money in steps, or withdraw a regular amount.', 'एकदम गुंतवा, टप्प्याटप्प्याने हलवा, किंवा दरमहा ठराविक रक्कम काढा.'),
 ('<a href="/learn/">Learn</a>', '<a href="/mr/learn/">माहिती</a>'),
 ('<a href="#update">Market Update</a>', '<a href="#update">मार्केट अपडेट</a>'),
+('<a href="/onboarding/">Onboarding</a>', '<a href="/mr/onboarding/">ऑनबोर्डिंग</a>'),
 ]
 for o,n in T:
     if o==n: continue

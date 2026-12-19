@@ -14,6 +14,12 @@ mkdir -p "$OUT/mr"; python3 -I "$HERE/tools/make_mr.py" "$HERE/src/index.html" "
 UPD="${UPDATE_FILE:-$HERE/../../market-update.txt}"
 python3 -I "$HERE/tools/render_update.py" "$UPD" "$OUT/index.html" en
 python3 -I "$HERE/tools/render_update.py" "$UPD" "$OUT/mr/index.html" mr
+# Onboarding form links: the owner keeps them in form-link.txt at the top of the repository
+# (lines "RESIDENT: https://..." and "NRI: https://...").
+FL="${FORM_FILE:-$HERE/../../form-link.txt}"
+RES="$(grep -i '^ *RESIDENT' "$FL" 2>/dev/null | grep -m1 -o 'https://[^[:space:]]*' || true)"
+NRI="$(grep -i '^ *NRI' "$FL" 2>/dev/null | grep -m1 -o 'https://[^[:space:]]*' || true)"
+python3 -I "$HERE/tools/set_forms.py" "$RES" "$NRI" "$OUT/onboarding/index.html" "$OUT/mr/onboarding/index.html"
 cp "$DATA/funds.json" "$DATA/nav.json" "$OUT/fund-explorer/"
 cp "$FE/logo-dark.svg" "$HERE/vendor/jspdf.umd.min.js" "$OUT/fund-explorer/"
 python3 -I - "$FE/index.html" "$OUT/fund-explorer/index.html" <<'PY'
@@ -37,10 +43,6 @@ f='</div></footer>'
 assert s.count(f)==1; s=s.replace(f,'<p><a href="/">Rokoko Wealth Partners home</a> · <a href="/disclosures/">Disclosures</a> · <a href="/disclosures/#grievance">Grievance redressal</a></p>'+f)
 open(sys.argv[2],'w').write(s)
 PY
-# Portfolio Health Check (private preview, unlisted, noindex): PDF reader + ISIN map
-PH="$OUT/portfolio-review-k7m2q9"
-cp "$HERE/vendor/pdfjs/pdf.min.mjs" "$HERE/vendor/pdfjs/pdf.worker.min.mjs" "$HERE/vendor/pdfjs/LICENSE.txt" "$PH/"
-python3 -I "$HERE/tools/isin_map.py" "$DATA/funds.json" "$PH/isin.json" ${MFAPI_LIST:-} || echo '{"funds":{},"other":{}}' > "$PH/isin.json"
 cat > "$OUT/robots.txt" <<EOF
 User-agent: *
 Allow: /
@@ -56,6 +58,8 @@ cat > "$OUT/sitemap.xml" <<EOF
 <url><loc>${SITE_URL}/disclosures/</loc><lastmod>$D</lastmod></url>
 <url><loc>${SITE_URL}/learn/</loc><lastmod>$D</lastmod></url>
 <url><loc>${SITE_URL}/mr/learn/</loc><lastmod>$D</lastmod></url>
+<url><loc>${SITE_URL}/onboarding/</loc><lastmod>$D</lastmod></url>
+<url><loc>${SITE_URL}/mr/onboarding/</loc><lastmod>$D</lastmod></url>
 </urlset>
 EOF
 grep -rl '__SITE_URL__' "$OUT" | xargs sed -i "s#__SITE_URL__#${SITE_URL}#g"
