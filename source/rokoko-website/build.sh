@@ -37,6 +37,10 @@ f='</div></footer>'
 assert s.count(f)==1; s=s.replace(f,'<p><a href="/">Rokoko Wealth Partners home</a> · <a href="/disclosures/">Disclosures</a> · <a href="/disclosures/#grievance">Grievance redressal</a></p>'+f)
 open(sys.argv[2],'w').write(s)
 PY
+# Portfolio Health Check (private preview, unlisted, noindex): PDF reader + ISIN map
+PH="$OUT/portfolio-review-k7m2q9"
+cp "$HERE/vendor/pdfjs/pdf.min.mjs" "$HERE/vendor/pdfjs/pdf.worker.min.mjs" "$HERE/vendor/pdfjs/LICENSE.txt" "$PH/"
+python3 -I "$HERE/tools/isin_map.py" "$DATA/funds.json" "$PH/isin.json" ${MFAPI_LIST:-} || echo '{"funds":{},"other":{}}' > "$PH/isin.json"
 cat > "$OUT/robots.txt" <<EOF
 User-agent: *
 Allow: /
