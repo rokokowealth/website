@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Health Check | Rokoko Wealth Partners</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#162541">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.ph-hero{background:var(--navy);color:var(--cream);padding:44px 0 52px}
+.ph-hero .eyebrow{color:#C2AB6B;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ph-hero .pill{border:1px solid #D4BE7E;color:#F1E3B5;border-radius:99px;padding:2px 10px;font-size:11px;letter-spacing:.1em}
+.ph-hero h1{font-size:clamp(30px,4.6vw,46px)}
+.ph-hero p{color:#d9d2bf;max-width:40em;font-size:17.5px;margin:0}
+.ph-hero .safe{display:flex;gap:10px;align-items:flex-start;margin-top:22px;background:#ffffff0f;border:1px solid #ffffff22;border-radius:12px;padding:14px 16px;max-width:44em;font-size:15px;color:#f3eee0}
+.ph-hero .safe svg{flex:none;width:22px;height:22px;margin-top:2px}
+main.ph{max-width:1040px;margin:0 auto;padding:32px 22px 64px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:20px;box-shadow:0 1px 2px #1625410a}
+.card h2{font-size:22px;margin-bottom:.35em}
+.card .sub{color:var(--mute);font-size:15px;margin-bottom:16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 4px;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:14px 14px 14px 52px;position:relative;font-size:15px;line-height:1.5;color:#2c3650}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-weight:600;font-size:14px;display:grid;place-items:center}
+.steps b{color:var(--ink)}
+.howto{margin-top:12px;font-size:14.5px}
+.howto summary{cursor:pointer;color:var(--gold-d);font-weight:600}
+.howto ol{margin:10px 0 0;padding-left:20px;color:#2c3650}
+.howto li{margin-bottom:6px}
+.tabs2{display:flex;gap:6px;background:var(--soft);padding:5px;border-radius:12px;width:max-content;max-width:100%;margin-bottom:18px}
+.tabs2 button{border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--mute);padding:9px 16px;border-radius:9px;cursor:pointer}
+.tabs2 button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px #16254122}
+.drop{display:block;border:2px dashed #cfc5ab;border-radius:14px;padding:26px 18px;text-align:center;background:var(--cream);cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--gold);background:#f6f0e1}
+.drop b{display:block;font-size:17px;margin-bottom:4px}
+.drop span{color:var(--mute);font-size:14.5px}
+.drop .fname{margin-top:10px;color:var(--ink);font-weight:600;word-break:break-all}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:16px}
+.fld{display:flex;flex-direction:column;gap:6px;flex:1;min-width:200px}
+.fld label{font-size:14px;font-weight:600}
+.fld .hint{font-size:13px;color:var(--mute);font-weight:400}
+input.in,select.in{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #d8d0bd;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+input.in:focus,select.in:focus{outline:none;border-color:var(--gold)}
+.btn{cursor:pointer;font-family:inherit}
+.btn[disabled]{opacity:.55;cursor:wait}
+.msg{margin-top:14px;font-size:15px;border-radius:10px;padding:12px 14px;display:none}
+.msg.err{display:block;background:#fbeeee;color:#8a2a2a;border:1px solid #efcaca}
+.msg.info{display:block;background:#f3efe2;color:#4b4430;border:1px solid #e3d9bd}
+.addrow{display:grid;grid-template-columns:1fr 170px auto;gap:10px;align-items:end}
+.sug{position:relative}
+.sug ul{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #16254122;max-height:280px;overflow:auto;display:none}
+.sug ul.show{display:block}
+.sug li{padding:9px 10px;border-radius:8px;cursor:pointer;font-size:14.5px}
+.sug li small{display:block;color:var(--mute);font-size:12.5px}
+.sug li:hover,.sug li.act{background:var(--soft)}
+table.hold{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}
+table.hold th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}
+table.hold td{padding:9px 6px;border-bottom:1px solid #f0ebdf;vertical-align:middle}
+table.hold td.num{text-align:right;white-space:nowrap}
+table.hold input{font:inherit;font-size:14.5px;width:120px;padding:6px 8px;border:1px solid #d8d0bd;border-radius:8px;text-align:right}
+table.hold .x{border:0;background:none;color:#9a8f78;font-size:20px;cursor:pointer;line-height:1}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;border-radius:6px;padding:2px 7px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.tag.r{background:#e9eef7;color:#24407a}.tag.d{background:#f4ead3;color:#7a5d1c}.tag.i{background:#eee;color:#555}.tag.n{background:#f1f1f1;color:#777}
+/* results */
+#res{display:none}
+.res-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:34px 0 16px}
+.res-head h2{margin:0;font-size:clamp(24px,3vw,32px)}
+.res-head .asof{color:var(--mute);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.tile{background:var(--navy);color:var(--cream);border-radius:14px;padding:18px}
+.tile .l{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#C2AB6B;font-weight:600}
+.tile .v{font-size:26px;font-weight:600;margin-top:6px;line-height:1.15}
+.tile .s{font-size:13px;color:#cfc8b5;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bars{display:flex;flex-direction:column;gap:11px}
+.bar .t{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;margin-bottom:4px}
+.bar .t span:last-child{color:var(--mute);white-space:nowrap}
+.bar .tr{height:10px;background:#f0ebdf;border-radius:6px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--navy);border-radius:6px}
+.bar.g .tr i{background:var(--gold)}
+.points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.points li{display:flex;gap:12px;align-items:flex-start;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px;line-height:1.55;color:#2c3650}
+.points li .ic{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px}
+.points li .ic.ok{background:#e6efe6;color:#2f6b3a}.points li .ic.look{background:#f6ecd2;color:#8C7740}.points li .ic.fyi{background:#e9eef7;color:#24407a}
+.points li b{color:var(--ink)}
+.fund{border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;background:#fff}
+.fund .top2{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.fund h3{font-size:17.5px;margin:0 0 4px}
+.fund .meta{font-size:13.5px;color:var(--mute)}
+.fund .val{text-align:right;font-weight:600;font-size:18px;white-space:nowrap}
+.fund .val small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.cmp{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px}
+.cmp th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:600;text-align:right;padding:6px;border-bottom:1px solid var(--line)}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp td{padding:8px 6px;border-bottom:1px solid #f3eee3;text-align:right;white-space:nowrap}
+.cmp td:first-child{white-space:normal;color:#2c3650}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.chip.up{background:#e6efe6;color:#2f6b3a}.chip.dn{background:#f6ecd2;color:#7a5d1c}.chip.na{background:#f1f1f1;color:#888}
+.fund .facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13.5px;color:var(--mute)}
+.fund .facts b{color:var(--ink);font-weight:600}
+.fund a.more{font-size:14px;font-weight:600;text-decoration:none}
+.nocov{font-size:14.5px;color:#2c3650}
+.nocov li{margin-bottom:6px}
+.cta-box{background:var(--navy);color:var(--cream);border-radius:16px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:8px}
+.cta-box h3{margin:0 0 4px;font-size:21px}
+.cta-box p{margin:0;color:#d9d2bf;font-size:15px}
+.cta-box .bt{display:flex;gap:10px;flex-wrap:wrap}
+.note{font-size:13.5px;color:var(--mute);margin-top:18px;line-height:1.6}
+.legend{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.addrow{grid-template-columns:1fr}}
+@media(max-width:600px){.card{padding:18px}.tile .v{font-size:21px}.fund .val{text-align:left}.cmp{font-size:13.5px}.cmp th,.cmp td{padding:7px 3px}.cmp th{font-size:10.5px;white-space:normal}.cmp .chip{font-size:11px;padding:2px 6px}table.hold .hide-s{display:none}table.hold input{width:96px}}
+@media print{.top,.ph-hero .safe,#inputCard,#howCard,.no-print,.cta-box .bt,footer .links{display:none!important}body{background:#fff}.ph-hero{padding:18px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.tile,.cta-box,footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}.fund,.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="/" aria-label="Rokoko Wealth Partners home"><img class="mark" src="/assets/icon.svg" alt="" width="52" height="52"><span class="wm"><span class="w1">ROKOKO</span><span class="w2">WEALTH PARTNERS</span><span class="w3">GROWING WEALTH, TOGETHER.</span></span></a>
+ <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+ <nav id="nav"><a href="/#services">Services</a><a href="/fund-explorer/">Fund Explorer</a><a href="/learn/">Learn</a><a class="cta" href="/#contact">Contact us</a></nav>
+</div></header>
+
+<section class="ph-hero"><div class="wrap">
+ <div class="eyebrow">Portfolio Health Check <span class="pill">PRIVATE PREVIEW</span></div>
+ <h1>How healthy are your mutual funds?</h1>
+ <p>Add your Consolidated Account Statement (CAS) and see each of your funds next to the average of its category: returns, risk, expense ratio and riskometer, all on one page.</p>
+ <div class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="#D4BE7E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Your statement stays on your device.</b> The file is read inside your browser. Nothing is uploaded, emailed or saved, and closing this page clears it.</span></div>
+</div></section>
+
+<main class="ph">
+ <div class="card" id="howCard">
+  <h2>Three simple steps</h2>
+  <ol class="steps">
+   <li><b>Get your CAS by email.</b> It lists all your mutual funds, from every fund house, in one PDF. It is free.</li>
+   <li><b>Add the PDF here</b> with the password you chose when you asked for it.</li>
+   <li><b>See your health check.</b> Your funds are compared with their category, fact by fact.</li>
+  </ol>
+  <details class="howto"><summary>How do I get my CAS? (2 minutes)</summary>
+   <ol>
+    <li>Open <a href="https://www.camsonline.com/Investors/Statements/Consolidated-Account-Statement" target="_blank" rel="noopener">CAMS: Consolidated Account Statement</a>. It covers funds serviced by both CAMS and KFintech.</li>
+    <li>Choose <b>CAS – CAMS+KFintech</b>, statement type <b>Detailed</b>, period <b>Since inception</b> (or a specific period ending today).</li>
+    <li>Enter your email (the one registered with your funds) and PAN, and choose a password for the PDF.</li>
+    <li>The statement arrives by email within a few minutes. Download the PDF and add it below.</li>
+   </ol>
+   <p class="legend">A CAS from MF Central, NSDL or CDSL usually works too. If something is missed, you can add or correct a fund by hand.</p>
+  </details>
+ </div>
+
+ <div class="card" id="inputCard">
+  <div class="tabs2" role="tablist">
+   <button class="on" data-t="pdf" role="tab">Add my CAS (PDF)</button>
+   <button data-t="manual" role="tab">Add funds by hand</button>
+  </div>
+  <div id="t-pdf">
+   <label class="drop" id="drop" for="file">
+    <b>Choose your CAS PDF</b>
+    <span>or drop the file here</span>
+    <div class="fname" id="fname"></div>
+   </label>
+   <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+   <div class="row">
+    <div class="fld"><label for="pw">PDF password <span class="hint">(the one you set while requesting the CAS)</span></label><input class="in" type="password" id="pw" autocomplete="off" placeholder="Password"></div>
+    <button class="btn gold" id="go">Check my portfolio</button>
+   </div>
+  </div>
+  <div id="t-manual" hidden>
+   <p class="sub">Type a fund name and its current value. Add as many funds as you hold.</p>
+   <div class="addrow">
+    <div class="fld sug"><label for="q">Fund name</label><input class="in" id="q" autocomplete="off" placeholder="e.g. flexi cap"><ul id="sugl"></ul></div>
+    <div class="fld" style="min-width:0"><label for="amt">Current value (₹)</label><input class="in" id="amt" inputmode="decimal" placeholder="50000"></div>
+    <button class="btn navy" id="add">Add</button>
+   </div>
+  </div>
+  <div class="msg" id="msg"></div>
+  <div id="holdWrap" hidden>
+   <h3 style="margin:24px 0 4px">Your funds</h3>
+   <p class="sub" style="margin-bottom:6px">Check the list. You can correct a value, remove a fund, or add one by hand.</p>
+   <div style="overflow-x:auto"><table class="hold"><thead><tr><th>Fund</th><th class="hide-s">Category</th><th style="text-align:right">Value (₹)</th><th></th></tr></thead><tbody id="holdBody"></tbody></table></div>
+   <div class="row"><button class="btn gold" id="run">Show my health check</button><button class="btn navy no-print" id="addMore" type="button">+ Add a fund by hand</button></div>
+  </div>
+ </div>
+
+ <section id="res">
+  <div class="res-head"><div><span class="k">Your health check</span><h2 id="resTitle">Portfolio at a glance</h2></div><div class="asof" id="asof"></div></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="card"><h2>Points to look at</h2><p class="sub">Facts from your portfolio. Talk them over with us before you change anything.</p><ul class="points" id="points"></ul></div>
+  <div class="grid2">
+   <div class="card"><h2>By category</h2><p class="sub">Share of your portfolio value</p><div class="bars" id="byCat"></div></div>
+   <div class="card"><h2>By riskometer</h2><p class="sub">The risk level each scheme declares</p><div class="bars" id="byRisk"></div><h2 style="margin-top:22px">By fund house</h2><div class="bars" id="byAmc"></div></div>
+  </div>
+  <div class="card"><h2>Fund by fund</h2><p class="sub">Each fund next to the median (middle) fund of its own category. Returns are yearly averages of the Regular plan, as on the date shown.</p><div id="funds"></div>
+   <p class="legend">Each chip compares the fund with its category median. <span class="chip up">Green</span> means the fund looks better on that fact (higher return, or lower volatility, smaller fall or lower expense ratio); <span class="chip dn">Gold</span> means it looks weaker.</p></div>
+  <div class="card" id="nocovCard" hidden><h2>Not covered in this check</h2><p class="sub">These are debt, index, ETF, fund-of-fund or other schemes that our Fund Explorer does not track yet. They are counted in your total value only.</p><ul class="nocov" id="nocov"></ul></div>
+  <div class="cta-box"><div><h3>Want to go through this together?</h3><p>Indraneel Sadalge, Rokoko Wealth Partners · +91 73505 69696</p></div>
+   <div class="bt"><a class="btn gold" id="wa" href="https://wa.me/917350569696" target="_blank" rel="noopener">WhatsApp us</a><button class="btn ghost" id="print" type="button">Save as PDF</button></div></div>
+  <p class="note">This health check shows past data and plain facts only. It is not a recommendation to buy, sell, hold or switch any scheme. Past performance may or may not be sustained in future. Category median, ranks and returns come from AMFI and fund NAV data for Regular Growth plans; Direct plans are compared using the same scheme’s Regular plan data. Expense ratios are for the Regular plan. Rokoko Wealth Partners is an AMFI-registered Mutual Fund Distributor (ARN-341642) and may earn commission from the fund houses on Regular plans.</p>
+ </section>
+</main>
+
+<footer><div class="wrap">
+ <div class="risk">Mutual Fund investments are subject to market risks, read all scheme related documents carefully.</div>
+ <p>Rokoko Wealth Partners · Mr. Indraneel Sadalge, AMFI-registered Mutual Fund Distributor · ARN-341642 · EUIN E650015 · Pune</p>
+ <div class="links"><a href="/">Home</a><a href="/fund-explorer/">Fund Explorer</a><a href="/disclosures/">Disclosures</a><a href="/#contact">Contact</a></div>
+ <div class="fine">© <span id="yr">2026</span> Rokoko Wealth Partners. All rights reserved.</div>
+</div></footer>
+
+<script>
+const mb=document.querySelector('.menu-btn'),nv=document.getElementById('nav');
+mb.addEventListener('click',()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+<script type="module">
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=v=>'₹'+Math.round(v).toLocaleString('en-IN');
+const inrS=v=>v>=1e7?'₹'+(v/1e7).toFixed(2)+' Cr':v>=1e5?'₹'+(v/1e5).toFixed(2)+' L':inr(v);
+const pct=(v,d=1)=>v==null?'–':(v>0?'+':'')+v.toFixed(d)+'%';
+const fmtD=s=>{if(!s)return'';const d=new Date(s+'T00:00:00');return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
+const num=s=>parseFloat(String(s).replace(/,/g,''));
+
+let DATA=null,MAP=null,BY=null,CATTER={};
+const dataReady=(async()=>{
+  const [f,m]=await Promise.all([fetch('/fund-explorer/funds.json').then(r=>r.json()),fetch('isin.json').then(r=>r.ok?r.json():{funds:{},other:{}}).catch(()=>({funds:{},other:{}}))]);
+  DATA=f;MAP=m;BY=new Map(f.funds.map(x=>[x.c,x]));
+  const t={};for(const x of f.funds){const v=x.m?.ter;if(v!=null)(t[x.k]??=[]).push(v)}
+  for(const k in t){const a=t[k].sort((a,b)=>a-b),n=a.length;CATTER[k]=n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2}
+})();
+dataReady.catch(()=>showMsg('err','Fund data could not be loaded. Please check your internet connection and reload the page.'));
+
+/* ---------- holdings list ---------- */
+let H=[];// {key,code|null,name,plan,opt,value,cost}
+function showMsg(kind,t){const m=$('msg');m.className='msg '+(kind||'');m.innerHTML=t||'';}
+function fundOf(h){return h.code?BY.get(h.code):null}
+function renderHold(){
+  $('holdWrap').hidden=!H.length;
+  $('holdBody').innerHTML=H.map((h,i)=>{const f=fundOf(h);
+    return `<tr><td>${esc(f?f.n:h.name)} ${h.plan?`<span class="tag ${h.plan==='D'?'d':'r'}">${h.plan==='D'?'Direct':'Regular'}</span>`:''}${h.opt==='I'?'<span class="tag i">IDCW</span>':''}${f?'':'<span class="tag n">Not covered</span>'}</td>
+    <td class="hide-s">${esc(f?f.k:'–')}</td><td class="num"><input data-i="${i}" inputmode="decimal" value="${Math.round(h.value)}" aria-label="Value"></td>
+    <td><button class="x" data-x="${i}" aria-label="Remove">×</button></td></tr>`}).join('');
+}
+$('holdBody').addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null){const v=num(e.target.value);H[i].value=isFinite(v)?v:0}});
+$('holdBody').addEventListener('click',e=>{const i=e.target.dataset.x;if(i!=null){H.splice(+i,1);renderHold()}});
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tabs2 button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs2 button').forEach(x=>x.classList.toggle('on',x===b));
+  $('t-pdf').hidden=b.dataset.t!=='pdf';$('t-manual').hidden=b.dataset.t!=='manual';showMsg();
+});
+$('addMore').onclick=()=>{document.querySelector('.tabs2 button[data-t=manual]').click();$('q').focus()};
+
+/* ---------- manual add with suggestions ---------- */
+let sel=null,act=-1;
+function words(s){return s.toLowerCase().replace(/[^a-z0-9& ]/g,' ').split(/\s+/).filter(Boolean)}
+$('q').addEventListener('input',async()=>{
+  await dataReady;sel=null;act=-1;const w=words($('q').value);
+  if(!w.length){$('sugl').classList.remove('show');return}
+  const L=DATA.funds.filter(f=>{const s=(f.n+' '+f.a+' '+f.k).toLowerCase();return w.every(x=>s.includes(x))}).slice(0,30);
+  $('sugl').innerHTML=L.length?L.map(f=>`<li data-c="${f.c}">${esc(f.n)}<small>${esc(f.k)}</small></li>`).join(''):'<li>No equity or hybrid fund found with that name</li>';
+  $('sugl').classList.add('show');
+});
+$('q').addEventListener('keydown',e=>{const li=[...$('sugl').querySelectorAll('li[data-c]')];if(!li.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+li.length)%li.length;li.forEach((x,i)=>x.classList.toggle('act',i===act))}
+  else if(e.key==='Enter'&&act>=0){e.preventDefault();pick(li[act])}});
+$('sugl').addEventListener('mousedown',e=>{const li=e.target.closest('li[data-c]');if(li){e.preventDefault();pick(li)}});
+$('q').addEventListener('blur',()=>setTimeout(()=>$('sugl').classList.remove('show'),150));
+function pick(li){sel=+li.dataset.c;$('q').value=BY.get(sel).n;$('sugl').classList.remove('show');$('amt').focus()}
+function addManual(){
+  const v=num($('amt').value);
+  if(!sel){showMsg('err','Please choose a fund from the list that appears as you type.');return}
+  if(!(v>0)){showMsg('err','Please enter the current value of this fund in rupees.');return}
+  const ex=H.find(h=>h.code===sel&&h.plan!=='D');if(ex)ex.value+=v;else H.push({code:sel,plan:'R',opt:'G',value:v});
+  sel=null;$('q').value='';$('amt').value='';showMsg();renderHold();$('q').focus();
+}
+$('add').onclick=addManual;$('amt').addEventListener('keydown',e=>{if(e.key==='Enter')addManual()});
+
+/* ---------- CAS PDF ---------- */
+let file=null;
+$('file').onchange=()=>{file=$('file').files[0]||null;$('fname').textContent=file?file.name:''};
+const drop=$('drop');
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f){file=f;$('fname').textContent=f.name}});
+$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});
+
+let pdfjs=null;
+async function loadPdfJs(){
+  if(pdfjs)return pdfjs;
+  pdfjs=await import('./pdf.min.mjs');
+  pdfjs.GlobalWorkerOptions.workerSrc=new URL('./pdf.worker.min.mjs',location.href).href;
+  return pdfjs;
+}
+async function pdfText(buf,password){
+  const lib=await loadPdfJs();
+  const doc=await lib.getDocument({data:buf,password,isEvalSupported:false,disableFontFace:true,useSystemFonts:false}).promise;
+  let out=[];
+  for(let p=1;p<=doc.numPages;p++){
+    const tc=await (await doc.getPage(p)).getTextContent();
+    let lastY=null,line=[];
+    for(const it of tc.items){
+      if(!('str' in it))continue;
+      const y=Math.round(it.transform[5]);
+      if(lastY!==null&&Math.abs(y-lastY)>2){out.push(line.join(' '));line=[]}
+      if(it.str.trim())line.push(it.str.trim());lastY=y;
+      if(it.hasEOL){out.push(line.join(' '));line=[];lastY=null}
+    }
+    if(line.length)out.push(line.join(' '));
+  }
+  await doc.destroy();
+  return out.join('\n');
+}
+/* Read holdings from CAS text: every ISIN starts a block; its value is the "Market Value"/"Valuation" in that block,
+   or else a units × NAV = value triple among the block's numbers (NSDL/CDSL and summary layouts). */
+function parseCas(text){
+  const re=/\bINF[A-Z0-9]{9}\b/g,hits=[];let m;
+  while((m=re.exec(text)))hits.push({isin:m[0],i:m.index});
+  const rows=[],seen=new Set();
+  hits.forEach((h,k)=>{
+    const seg=text.slice(h.i,k+1<hits.length?hits[k+1].i:text.length);
+    let value=null,cost=null,g;
+    if((g=seg.match(/(?:Market\s*Value|Valuation)\s*on\s*[^:]{0,30}:\s*(?:INR|Rs\.?|₹)?\s*([\d,]+\.?\d*)/i)))value=num(g[1]);
+    if((g=seg.match(/Total\s*Cost\s*Value\s*:?\s*(?:INR|Rs\.?|₹)?\s*([\d,]+\.?\d*)/i)))cost=num(g[1]);
+    if(value==null){
+      const u=seg.match(/Closing\s*Unit\s*Balance\s*:?\s*([\d,]+\.\d+)/i),n=seg.match(/NAV\s*on\s*[^:]{0,30}:\s*(?:INR|Rs\.?|₹)?\s*([\d,]+\.\d+)/i);
+      if(u&&n)value=num(u[1])*num(n[1]);
+    }
+    if(value==null){
+      const ns=(seg.slice(12,900).match(/\d[\d,]*\.\d+/g)||[]).map(num).filter(x=>isFinite(x));
+      outer:for(let a=0;a<ns.length;a++)for(let b=a+1;b<Math.min(ns.length,a+5);b++)for(let c=b+1;c<Math.min(ns.length,b+6);c++){
+        const v=ns[c];if(v>0&&Math.abs(ns[a]*ns[b]-v)<=Math.max(2,v*0.003)){value=v;break outer}
+      }
+    }
+    if(value==null||!(value>0.5))return;
+    const key=h.isin+'|'+value.toFixed(2);if(seen.has(key))return;seen.add(key);
+    rows.push({isin:h.isin,value,cost,line:text.slice(Math.max(0,text.lastIndexOf('\n',h.i-1)+1),h.i)});
+  });
+  return rows;
+}
+function toHoldings(rows){
+  const out=new Map();
+  for(const r of rows){
+    const f=MAP.funds[r.isin],o=MAP.other[r.isin];
+    let h;
+    if(f)h={code:f[0],plan:f[1],opt:f[2]};
+    else{let nm=o?o[0]:r.line.replace(/^.*?\b[A-Z0-9]{2,8}-(?=[A-Z])/,'').replace(/[-\s]*ISIN\s*:?\s*$/i,'').trim();h={code:null,name:nm||r.isin,plan:o?o[1]:(/direct/i.test(nm)?'D':'R'),opt:/idcw|dividend/i.test(nm)?'I':'G'}}
+    const k=(h.code||h.name)+'|'+h.plan+'|'+h.opt;
+    const ex=out.get(k);if(ex){ex.value+=r.value;if(r.cost!=null)ex.cost=(ex.cost||0)+r.cost}else out.set(k,{...h,value:r.value,cost:r.cost});
+  }
+  return [...out.values()].sort((a,b)=>b.value-a.value);
+}
+$('go').onclick=async()=>{
+  if(!file){showMsg('err','Please choose your CAS PDF first.');return}
+  const b=$('go');b.disabled=true;b.textContent='Reading your statement…';showMsg('info','Reading your statement on this device…');
+  try{
+    await dataReady;
+    const buf=new Uint8Array(await file.arrayBuffer());
+    const text=await pdfText(buf,$('pw').value);
+    const rows=parseCas(text);
+    if(!rows.length){showMsg('err','No mutual fund holdings were found in this PDF. Please check that it is a CAS with current holdings (not a transaction-only statement), or add your funds by hand.');return}
+    H=toHoldings(rows);renderHold();
+    const nc=H.filter(h=>!h.code).length;
+    showMsg('info',`Found <b>${H.length}</b> fund${H.length>1?'s':''} worth <b>${inr(H.reduce((s,h)=>s+h.value,0))}</b>${nc?` (${nc} not covered by this check)`:''}. Please check the list, then tap <b>Show my health check</b>.`);
+    $('holdWrap').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){
+    if(e?.name==='PasswordException')showMsg('err',e.code===2?'That password did not open the PDF. Please try again. It is the password you chose while requesting the CAS.':'This PDF is password protected. Please type its password above.');
+    else{console.error(e);showMsg('err','This PDF could not be read. Please try the CAS PDF exactly as it came in the email, or add your funds by hand.')}
+  }finally{b.disabled=false;b.textContent='Check my portfolio';file&&($('file').value='')}
+};
+
+/* ---------- health check ---------- */
+const RISK=['Low','Low to Moderate','Moderate','Moderately High','High','Very High'];
+function riskName(r){if(!r)return null;const s=String(r).toLowerCase().replace(/\s*risk\s*/,'').trim();return RISK.find(x=>x.toLowerCase()===s)||r}
+function bars(el,entries,total,cls=''){
+  el.innerHTML=entries.map(([k,v])=>`<div class="bar ${cls}"><div class="t"><span>${esc(k)}</span><span>${(v/total*100).toFixed(1)}% · ${inrS(v)}</span></div><div class="tr"><i style="width:${Math.max(1.5,v/total*100)}%"></i></div></div>`).join('');
+}
+function sumBy(arr,key){const m=new Map();for(const x of arr){const k=key(x);m.set(k,(m.get(k)||0)+x.value)}return [...m.entries()].sort((a,b)=>b[1]-a[1])}
+function chip(v,med,lowerBetter,fall){if(v==null||med==null)return '<span class="chip na">–</span>';if(v===med)return '<span class="chip na">Same</span>';const hi=v>med,good=lowerBetter?!hi:hi;
+  const t=fall?(hi?'Smaller':'Bigger'):(hi?'Higher':'Lower');return `<span class="chip ${good?'up':'dn'}">${t}</span>`}
+
+$('run').onclick=async()=>{
+  await dataReady;
+  H=H.filter(h=>h.value>0);renderHold();
+  if(!H.length){showMsg('err','Please add at least one fund.');return}
+  const tot=H.reduce((s,h)=>s+h.value,0),cov=H.filter(h=>fundOf(h)),covV=cov.reduce((s,h)=>s+h.value,0);
+  const costKnown=H.every(h=>h.cost!=null)?H.reduce((s,h)=>s+h.cost,0):null;
+  $('asof').textContent='Fund data as on '+fmtD(DATA.asof);
+  const cats=sumBy(cov,h=>fundOf(h).k);
+  // tiles
+  let ter=0,terV=0;for(const h of cov){const t=fundOf(h).m?.ter;if(t!=null){ter+=t*h.value;terV+=h.value}}
+  const wter=terV?ter/terV:null;
+  $('tiles').innerHTML=[
+    ['Current value',inrS(tot),costKnown?'Invested '+inrS(costKnown):'Across '+H.length+' fund'+(H.length>1?'s':'')],
+    costKnown?['Gain so far',(tot-costKnown>=0?'+':'−')+inrS(Math.abs(tot-costKnown)),((tot/costKnown-1)*100).toFixed(1)+'% on amount invested']:['Funds',H.length,cov.length+' covered by this check'],
+    ['Categories',cats.length,'equity and hybrid'],
+    ['Avg. expense ratio',wter!=null?wter.toFixed(2)+'%':'–','weighted, Regular plans']
+  ].map(([l,v,s])=>`<div class="tile"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+  // bars
+  bars($('byCat'),cats,covV||1);
+  const rk=sumBy(cov,h=>riskName(fundOf(h).m?.risk)||'Not available').sort((a,b)=>RISK.indexOf(b[0])-RISK.indexOf(a[0]));
+  bars($('byRisk'),rk,covV||1,'g');
+  bars($('byAmc'),sumBy(H,h=>fundOf(h)?.a||'Other').slice(0,8),tot);
+  // points
+  const P=[];
+  const multi=[...new Set(cov.map(h=>fundOf(h).k))].map(k=>[k,cov.filter(h=>fundOf(h).k===k)]).filter(x=>new Set(x[1].map(h=>h.code)).size>1);
+  if(multi.length)for(const[k,L]of multi)P.push(['look','!',`<b>${new Set(L.map(h=>h.code)).size} funds in the same category: ${esc(k)}.</b> Funds of one category often hold many of the same stocks, so this may add less variety than it seems.`]);
+  else if(cov.length>1)P.push(['ok','✓','<b>No two funds share a category.</b> Each fund covers a different part of the market.']);
+  if(cov.length>=7)P.push(['fyi','i',`<b>${cov.length} equity and hybrid funds.</b> A larger number of funds can be harder to track and may overlap.`]);
+  const top=cats[0];if(top&&cats.length>1&&top[1]/covV>0.5)P.push(['fyi','i',`<b>${(top[1]/covV*100).toFixed(0)}% of your portfolio is in ${esc(top[0])}.</b>`]);
+  const them=cov.filter(h=>/Sectoral|Thematic/i.test(fundOf(h).k)).reduce((s,h)=>s+h.value,0);
+  if(them/covV>0.2)P.push(['look','!',`<b>${(them/covV*100).toFixed(0)}% is in sectoral or thematic funds.</b> These bet on one sector or theme and can rise and fall more than diversified funds.`]);
+  const amcs=sumBy(H,h=>fundOf(h)?.a||'Other');if(amcs[0]&&amcs.length>1&&amcs[0][1]/tot>0.5)P.push(['fyi','i',`<b>${(amcs[0][1]/tot*100).toFixed(0)}% is with one fund house (${esc(amcs[0][0])}).</b>`]);
+  const below=cov.filter(h=>{const f=fundOf(h),c=DATA.cats[f.k];return f.r3!=null&&c?.r3!=null&&f.r3<c.r3});
+  const has3=cov.filter(h=>fundOf(h).r3!=null&&DATA.cats[fundOf(h).k]?.r3!=null);
+  if(has3.length)P.push([below.length?'look':'ok',below.length?'!':'✓',below.length?`<b>${below.length} of ${has3.length} funds returned less than their category median over 3 years:</b> ${below.map(h=>esc(fundOf(h).n)).join(', ')}. One period is not the full story; see the rolling-return figure for each fund below.`:`<b>All ${has3.length} funds with a 3-year record are at or above their category median over 3 years.</b>`]);
+  const young=cov.filter(h=>fundOf(h).r3==null);if(young.length)P.push(['fyi','i',`<b>${young.length} fund${young.length>1?'s have':' has'} less than 3 years of history:</b> ${young.map(h=>esc(fundOf(h).n)).join(', ')}.`]);
+  const hiTer=cov.filter(h=>{const f=fundOf(h),m=CATTER[f.k];return f.m?.ter!=null&&m!=null&&f.m.ter>m+0.25});
+  if(hiTer.length)P.push(['look','!',`<b>Expense ratio well above the category median:</b> ${hiTer.map(h=>`${esc(fundOf(h).n)} (${fundOf(h).m.ter.toFixed(2)}% vs ${CATTER[fundOf(h).k].toFixed(2)}%)`).join(', ')}.`]);
+  const vh=rk.find(x=>x[0]==='Very High');if(vh&&vh[1]/covV>0.8)P.push(['fyi','i',`<b>${(vh[1]/covV*100).toFixed(0)}% is in schemes rated Very High risk.</b> Make sure this matches how much risk you are comfortable with and how soon you need the money.`]);
+  const dPlan=H.filter(h=>h.plan==='D'),idcw=H.filter(h=>h.opt==='I');
+  if(dPlan.length)P.push(['fyi','i',`<b>${dPlan.length} holding${dPlan.length>1?'s are':' is'} in Direct plans</b> and ${H.length-dPlan.length} in Regular plans. Direct plans cost less because no distributor is paid; Regular plans include a distributor’s service.`]);
+  if(idcw.length)P.push(['fyi','i',`<b>${idcw.length} holding${idcw.length>1?'s are':' is'} in the IDCW (dividend) option.</b> Payouts come out of your own investment and are taxed as income.`]);
+  const nc=H.filter(h=>!h.code);if(nc.length)P.push(['fyi','i',`<b>${nc.length} holding${nc.length>1?'s':''} worth ${inrS(nc.reduce((s,h)=>s+h.value,0))} not covered</b> (debt, index, ETF or other schemes). See the list at the end.`]);
+  $('points').innerHTML=P.map(([c,i,t])=>`<li><span class="ic ${c}">${i}</span><span>${t}</span></li>`).join('');
+  // funds
+  $('funds').innerHTML=cov.map(h=>{const f=fundOf(h),c=DATA.cats[f.k]||{},m=f.m||{},rk3=f.rk?.r3;
+    const rows=[['1-year return',f.r1,c.r1,0],['3-year return (yearly)',f.r3,c.r3,0],['5-year return (yearly)',f.r5,c.r5,0],['Volatility (3 yr)',f.vol,c.vol,1],['Biggest fall (5 yr)',f.dd,c.dd,0],['Expense ratio',m.ter,CATTER[f.k],1]];
+    return `<div class="fund"><div class="top2"><div><h3>${esc(f.n)} <span class="tag ${h.plan==='D'?'d':'r'}">${h.plan==='D'?'Direct':'Regular'}</span>${h.opt==='I'?'<span class="tag i">IDCW</span>':''}</h3>
+      <div class="meta">${esc(f.k)} · ${esc(f.a)}${m.risk?' · Riskometer: '+esc(riskName(m.risk)):''}</div></div>
+      <div class="val">${inr(h.value)}<small>${(h.value/tot*100).toFixed(1)}% of portfolio</small></div></div>
+      <table class="cmp"><thead><tr><th></th><th>This fund</th><th>Category median</th><th></th></tr></thead><tbody>
+      ${rows.map(([l,v,md,lb])=>{const isT=l==='Expense ratio';const fm=x=>x==null?'–':isT?x.toFixed(2)+'%':l.startsWith('Vol')?x.toFixed(1)+'%':pct(x);
+        return `<tr><td>${l}</td><td><b>${fm(v)}</b></td><td>${fm(md)}</td><td>${chip(v,md,lb,l.startsWith('Biggest'))}</td></tr>`}).join('')}
+      </tbody></table>
+      <div class="facts">${rk3?`<span>3-yr rank in category: <b>${rk3[0]} of ${rk3[1]}</b></span>`:''}${f.rbeat!=null?`<span>Beat category median in <b>${f.rbeat}%</b> of rolling 3-yr periods</span>`:''}${m.aum!=null?`<span>Fund size: <b>₹${Math.round(m.aum).toLocaleString('en-IN')} Cr</b></span>`:''}
+      <a class="more" href="/fund-explorer/#fund-${f.c}" target="_blank" rel="noopener">Full details in Fund Explorer →</a></div></div>`}).join('')||'<p class="sub">None of your funds are covered by this check yet.</p>';
+  $('nocovCard').hidden=!nc.length;
+  $('nocov').innerHTML=nc.map(h=>`<li>${esc(h.name)} ${h.plan==='D'?'<span class="tag d">Direct</span>':''} · ${inr(h.value)}</li>`).join('');
+  $('wa').href='https://wa.me/917350569696?text='+encodeURIComponent('Hello Indraneel, I used the Portfolio Health Check and would like to go through it with you.');
+  $('res').style.display='block';
+  $('res').scrollIntoView({behavior:'smooth',block:'start'});
+};
+$('print').onclick=()=>window.print();
+</script>
+</body>
+</html>
