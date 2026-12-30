@@ -1,5 +1,5 @@
 #!/bin/bash
-# Refresh Rokoko Fund Explorer data: downloads NAVs from api.mfapi.in, recomputes metrics.
+# Refresh Rokoko Fund Explorer data: downloads NAVs from api.mfapi.in (newest days from AMFI when mfapi is behind), recomputes metrics.
 # Output: /home/user/site/{index.html,logo-dark.svg,funds.json,nav.json} ready to publish.
 set -euo pipefail
 P=/mnt/project-files/fund-explorer
@@ -18,8 +18,10 @@ c=[x for x in d if re.search('growth',x['schemeName'],re.I) and not ex.search(x[
 json.dump(c,open('/home/user/mf/raw/cand.json','w'));print('candidates',len(c))
 PY
 python3 -I /home/user/scripts/latest.py
+python3 -I /home/user/scripts/amfi.py latest || echo 'AMFI latest NAVs not available; using mfapi dates'
 python3 -I /home/user/scripts/hist.py
 curl -sf -m 120 "https://api.mfapi.in/mf/100868?startDate=$(date -d "11 years ago" +%Y-%m-01)&endDate=2099-12-31" -o /home/user/mf/raw/liquid.json
+python3 -I /home/user/scripts/amfi.py hist || echo 'AMFI NAV history not available; using mfapi NAVs'
 python3 -I /home/user/scripts/meta.py || echo 'meta fetch failed; page shows funds without background data'
 python3 -I /home/user/scripts/compute.py
 # The public website rokokowealth.in is now refreshed and published by GitHub Actions in rokokowealth/website (not from here).
