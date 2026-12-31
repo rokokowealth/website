@@ -45,8 +45,9 @@ jobs:
         run: |
           mkdir -p /home/user/site
           if ! curl -sfL -m 120 https://rokokowealth.in/fund-explorer/funds.json -o /home/user/site/funds.json \
-             || ! curl -sfL -m 120 https://rokokowealth.in/fund-explorer/nav.json -o /home/user/site/nav.json; then
-            echo "Live data not available, fetching fresh data instead"
+             || ! curl -sfL -m 120 https://rokokowealth.in/fund-explorer/nav.json -o /home/user/site/nav.json \
+             || ! python3 -c "import json,datetime as t; assert (t.date.today()-t.date.fromisoformat(json.load(open('/home/user/site/funds.json'))['asof'])).days <= 5"; then
+            echo "Live data not available or too old, fetching fresh data instead"
             bash /mnt/project-files/fund-explorer/refresh.sh
           fi
 
